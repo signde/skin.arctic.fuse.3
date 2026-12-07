@@ -206,6 +206,69 @@
         <value>special://skin/extras/icons/comment.png</value>
     </variable>
 
+    <expression name="Exp_MonochromeMediaFlags">Skin.HasSetting(Footer.EnableCodecs) + Skin.HasSetting(Footer.MonochromeCodecs)</expression>
+    <variable name="SigndeMediaFlagRoot">
+        <value condition="$EXP[Exp_MonochromeMediaFlags]">resource://resource.images.mediaflags.signde/monochrome</value>
+        <value>resource://resource.images.mediaflags.signde/color</value>
+    </variable>
+
+    <variable name="Image_Furniture_AudioCodec">
+        <value condition="String.IsEqual(ListItem.AudioCodec,dts_96_24)">$VAR[SigndeMediaFlagRoot]/audio/dts.png</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,dtshd_hra_x)">$VAR[SigndeMediaFlagRoot]/audio/dtsx.png</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,dtshd_ma_auro3d)">$VAR[SigndeMediaFlagRoot]/audio/auro-3d.png</value>
+        <value condition="[String.IsEqual(ListItem.AudioCodec,truehd) | String.IsEqual(ListItem.AudioCodec,eac3)] + [String.Contains(ListItem.FileNameAndPath,Atmos) | String.Contains(ListItem.FileNameAndPath,.Atmos.)]">$VAR[SigndeMediaFlagRoot]/audio/atmos.png</value>
+        <value condition="String.Contains(ListItem.AudioCodec,atmos)">$VAR[SigndeMediaFlagRoot]/audio/atmos.png</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,truehd_atmos) | String.IsEqual(ListItem.AudioCodec,eac3_ddp_atmos)">$VAR[SigndeMediaFlagRoot]/audio/atmos.png</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,dtshd_ma_x_imax) | [[String.IsEqual(ListItem.AudioCodec,dtshd) | String.IsEqual(ListItem.AudioCodec,dtshd_ma) | String.IsEqual(ListItem.AudioCodec,dtshd_ma_x) | String.IsEqual(ListItem.AudioCodec,dtsx) | String.IsEqual(ListItem.AudioCodec,dts_x)] + [String.Contains(ListItem.FileNameAndPath,DTS-X) | String.Contains(ListItem.FileNameAndPath,DTSX) | String.Contains(ListItem.FileNameAndPath,DTS:X)] + String.Contains(ListItem.FileNameAndPath,IMAX)]">$VAR[SigndeMediaFlagRoot]/audio/dtshd_ma_x_imax.png</value>
+        <value condition="[String.IsEqual(ListItem.AudioCodec,dtshd) | String.IsEqual(ListItem.AudioCodec,dtshd_ma)] + [String.Contains(ListItem.FileNameAndPath,DTS-X) | String.Contains(ListItem.FileNameAndPath,DTSX) | String.Contains(ListItem.FileNameAndPath,DTS:X)]">$VAR[SigndeMediaFlagRoot]/audio/dtsx.png</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,dtshd_ma_x) | String.IsEqual(ListItem.AudioCodec,dtsx) | String.IsEqual(ListItem.AudioCodec,dts_x)">$VAR[SigndeMediaFlagRoot]/audio/dtsx.png</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,aif) | String.IsEqual(ListItem.AudioCodec,aifc)">$VAR[SigndeMediaFlagRoot]/audio/aiff.png</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,dtsma)">$VAR[SigndeMediaFlagRoot]/audio/dtshd_ma.png</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,mp3float)">$VAR[SigndeMediaFlagRoot]/audio/mp3.png</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,ogg)">$VAR[SigndeMediaFlagRoot]/audio/vorbis.png</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,pcm_bluray)">$VAR[SigndeMediaFlagRoot]/audio/pcm.png</value>
+        <value condition="String.IsEqual(ListItem.AudioCodec,wavpack)">$VAR[SigndeMediaFlagRoot]/audio/wv.png</value>
+        <value condition="!String.IsEmpty(ListItem.AudioCodec)">$VAR[SigndeMediaFlagRoot]/audio/$INFO[ListItem.AudioCodec].png</value>
+    </variable>
+
+    <variable name="Image_Furniture_HDRType">
+        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision) + String.StartsWith(ListItem.DvProfile,7.) + String.Contains(ListItem.DvProfile,FEL)">$VAR[SigndeMediaFlagRoot]/hdr/dolbyvision_fel.png</value>
+        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision) + String.StartsWith(ListItem.DvProfile,7.) + String.Contains(ListItem.DvProfile,MEL)">$VAR[SigndeMediaFlagRoot]/hdr/dolbyvision_mel.png</value>
+        <value condition="String.IsEqual(ListItem.HdrType,dolbyvision) | String.Contains(ListItem.FileNameAndPath,Dolby Vision) | String.Contains(ListItem.FileNameAndPath,DolbyVision) | String.Contains(ListItem.FileNameAndPath,DOVI) | String.Contains(ListItem.FileNameAndPath,DoVi) | String.Contains(ListItem.FileNameAndPath,.DV.) | String.Contains(ListItem.FileNameAndPath, DV ) | String.Contains(ListItem.FileNameAndPath,-DV) | String.Contains(ListItem.FileNameAndPath,_DV)">$VAR[SigndeMediaFlagRoot]/hdr/dolbyvision.png</value>
+        <value condition="String.IsEqual(ListItem.HdrType,hdr10) + [String.Contains(ListItem.FileNameAndPath,hdr10plus) | String.Contains(ListItem.FileNameAndPath,HDR10Plus) | String.Contains(ListItem.FileNameAndPath,HDR10PLUS) | String.Contains(ListItem.FileNameAndPath,HDR10P)]">$VAR[SigndeMediaFlagRoot]/hdr/hdr10plus.png</value>
+        <value condition="!String.IsEmpty(ListItem.HdrType)">$VAR[SigndeMediaFlagRoot]/hdr/$INFO[ListItem.HdrType].png</value>
+    </variable>
+
+    <variable name="Image_Furniture_VideoCodec">
+        <value condition="String.IsEqual(ListItem.VideoCodec,av1)">$VAR[SigndeMediaFlagRoot]/source/av1.png</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,hev1)">$VAR[SigndeMediaFlagRoot]/source/hevc.png</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,mpeg1)">$VAR[SigndeMediaFlagRoot]/source/mpeg1video.png</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,mpeg2)">$VAR[SigndeMediaFlagRoot]/source/mpeg2video.png</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,vc-1)">$VAR[SigndeMediaFlagRoot]/source/vc1.png</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,vp8)">$VAR[SigndeMediaFlagRoot]/source/vp8.png</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,vp9) | String.IsEqual(ListItem.VideoCodec,vp9.2) | String.IsEqual(ListItem.VideoCodec,vp09)">$VAR[SigndeMediaFlagRoot]/source/vp9.png</value>
+        <value condition="String.IsEqual(ListItem.VideoCodec,wmv)">$VAR[SigndeMediaFlagRoot]/source/wmv3.png</value>
+        <value condition="!String.IsEmpty(ListItem.VideoCodec)">$VAR[SigndeMediaFlagRoot]/source/$INFO[ListItem.VideoCodec].png</value>
+    </variable>
+
+    <variable name="Image_Furniture_SourceQuality">
+        <value condition="[[String.IsEqual(ListItem.VideoResolution,4K) | String.Contains(ListItem.FileNameAndPath,4K) | String.Contains(ListItem.FileNameAndPath,2160p) | String.Contains(ListItem.FileNameAndPath,2160P) | String.Contains(ListItem.FileNameAndPath,UHD) | String.Contains(ListItem.FileNameAndPath,uhd) | String.Contains(ListItem.FileNameAndPath,UltraHD) | String.Contains(ListItem.FileNameAndPath,Ultra HD)] + [String.Contains(ListItem.FileNameAndPath,remux) | String.Contains(ListItem.FileNameAndPath,Remux) | String.Contains(ListItem.FileNameAndPath,REMUX) | String.Contains(ListItem.FileNameAndPath,blu-ray) | String.Contains(ListItem.FileNameAndPath,BluRay) | String.Contains(ListItem.FileNameAndPath,BLURAY) | String.Contains(ListItem.FileNameAndPath,bluray) | String.Contains(ListItem.FileNameAndPath,bdrip) | String.Contains(ListItem.FileNameAndPath,BDRip) | String.Contains(ListItem.FileNameAndPath,brrip) | String.Contains(ListItem.FileNameAndPath,BRRip) | String.Contains(ListItem.FileNameAndPath,bdmv) | String.Contains(ListItem.FileNameAndPath,BDMV) | String.Contains(ListItem.FileNameAndPath,bd66) | String.Contains(ListItem.FileNameAndPath,BD66) | String.Contains(ListItem.FileNameAndPath,bd100) | String.Contains(ListItem.FileNameAndPath,BD100)]]">$VAR[SigndeMediaFlagRoot]/source/ultrahd.png</value>
+        <value condition="String.Contains(ListItem.FileNameAndPath,webtv) | String.Contains(ListItem.FileNameAndPath,WEBTV) | String.Contains(ListItem.FileNameAndPath,WebTV) | String.Contains(ListItem.FileNameAndPath,web-tv) | String.Contains(ListItem.FileNameAndPath,WEB-TV) | String.Contains(ListItem.FileNameAndPath,Web-TV)">$VAR[SigndeMediaFlagRoot]/source/webtv.png</value>
+        <value condition="String.Contains(ListItem.FileNameAndPath,web-dl) | String.Contains(ListItem.FileNameAndPath,WEB-DL) | String.Contains(ListItem.FileNameAndPath,Web-DL) | String.Contains(ListItem.FileNameAndPath,webdl) | String.Contains(ListItem.FileNameAndPath,WEBDL) | String.Contains(ListItem.FileNameAndPath,WebDL) | String.Contains(ListItem.FileNameAndPath,webrip) | String.Contains(ListItem.FileNameAndPath,WEBRip) | String.Contains(ListItem.FileNameAndPath,WEBRIP) | String.Contains(ListItem.FileNameAndPath,web-rip) | String.Contains(ListItem.FileNameAndPath,WEB-RIP)">$VAR[SigndeMediaFlagRoot]/source/web-dl.png</value>
+        <value condition="String.Contains(ListItem.FileNameAndPath,hddvd) | String.Contains(ListItem.FileNameAndPath,HDDVD) | String.Contains(ListItem.FileNameAndPath,HD-DVD) | String.Contains(ListItem.FileNameAndPath,HD DVD)">$VAR[SigndeMediaFlagRoot]/source/hddvd.png</value>
+        <value condition="String.Contains(ListItem.FileNameAndPath,remux) | String.Contains(ListItem.FileNameAndPath,Remux) | String.Contains(ListItem.FileNameAndPath,REMUX) | String.Contains(ListItem.FileNameAndPath,blu-ray) | String.Contains(ListItem.FileNameAndPath,BluRay) | String.Contains(ListItem.FileNameAndPath,BLURAY) | String.Contains(ListItem.FileNameAndPath,bluray) | String.Contains(ListItem.FileNameAndPath,bdrip) | String.Contains(ListItem.FileNameAndPath,BDRip) | String.Contains(ListItem.FileNameAndPath,brrip) | String.Contains(ListItem.FileNameAndPath,BRRip) | String.Contains(ListItem.FileNameAndPath,bd25) | String.Contains(ListItem.FileNameAndPath,BD25) | String.Contains(ListItem.FileNameAndPath,bd50) | String.Contains(ListItem.FileNameAndPath,BD50) | String.Contains(ListItem.FileNameAndPath,bdmv) | String.Contains(ListItem.FileNameAndPath,BDMV)">$VAR[SigndeMediaFlagRoot]/source/bluray.png</value>
+        <value condition="String.Contains(ListItem.FileNameAndPath,dvd) | String.Contains(ListItem.FileNameAndPath,DVD) | String.Contains(ListItem.FileNameAndPath,.DVD.) | String.Contains(ListItem.FileNameAndPath, DVD ) | String.Contains(ListItem.FileNameAndPath,-DVD) | String.Contains(ListItem.FileNameAndPath,_DVD) | String.EndsWith(ListItem.FileNameAndPath,dvd) | String.EndsWith(ListItem.FileNameAndPath,DVD) | String.EndsWith(ListItem.FileNameAndPath,.ifo) | String.EndsWith(ListItem.FileNameAndPath,.IFO) | String.EndsWith(ListItem.FileNameAndPath,.iso) | String.EndsWith(ListItem.FileNameAndPath,.ISO) | String.Contains(ListItem.FileNameAndPath,dvdrip) | String.Contains(ListItem.FileNameAndPath,DVDRip) | String.Contains(ListItem.FileNameAndPath,DVDRIP)">$VAR[SigndeMediaFlagRoot]/source/dvd.png</value>
+        <value condition="String.Contains(ListItem.FileNameAndPath,sdtv) | String.Contains(ListItem.FileNameAndPath,SDTV) | String.Contains(ListItem.FileNameAndPath,sd-tv) | String.Contains(ListItem.FileNameAndPath,SD-TV) | String.Contains(ListItem.FileNameAndPath,pdtv) | String.Contains(ListItem.FileNameAndPath,PDTV)">$VAR[SigndeMediaFlagRoot]/source/sdtv.png</value>
+        <value condition="String.Contains(ListItem.FileNameAndPath,hdtv) | String.Contains(ListItem.FileNameAndPath,HDTV) | String.Contains(ListItem.FileNameAndPath,dsr) | String.Contains(ListItem.FileNameAndPath,DSR)">$VAR[SigndeMediaFlagRoot]/source/hdtv.png</value>
+    </variable>
+
+    <variable name="Image_VideoOSD_PersonCredits">
+        <value condition="Skin.String(VideoOSD.PersonCredits.WidgetInfo,crew)">special://skin/extras/icons/clapperboard.png</value>
+        <value condition="Skin.String(VideoOSD.PersonCredits.WidgetInfo,both)">special://skin/extras/icons/video.png</value>
+        <value condition="Skin.String(VideoOSD.PersonCredits.WidgetInfo,films)">special://skin/extras/icons/film.png</value>
+        <value condition="Skin.String(VideoOSD.PersonCredits.WidgetInfo,shows)">special://skin/extras/icons/tv.png</value>
+    </variable>
+
     <variable name="Image_Settings_Level">
         <value condition="String.IsEqual(Control.GetLabel(20),$LOCALIZE[10039])">special://skin/extras/icons/settings-expert.png</value>
         <value condition="String.IsEqual(Control.GetLabel(20),$LOCALIZE[10038])">special://skin/extras/icons/settings-advanced.png</value>
@@ -816,6 +879,47 @@
         <value condition="String.IsEqual(Window.Property(state),noproviders)">special://skin/extras/icons/puzzle-piece.png</value>
         <value condition="String.IsEqual(Window.Property(state),failed)">special://skin/extras/icons/triangle-exclamation.png</value>
         <value>special://skin/extras/icons/magnifying-glass.png</value>
+    </variable>
+
+    <variable name="Image_OSD_SourceAudioCodec">
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,dts_96_24)">$VAR[SigndeMediaFlagRoot]/audio/dts.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd_hra_x)">$VAR[SigndeMediaFlagRoot]/audio/dtsx.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd_ma_auro3d)">$VAR[SigndeMediaFlagRoot]/audio/auro-3d.png</value>
+        <value condition="[String.IsEqual(VideoPlayer.AudioCodec,truehd) | String.IsEqual(VideoPlayer.AudioCodec,eac3)] + [String.Contains(Player.FileNameAndPath,Atmos) | String.Contains(Player.FileNameAndPath,.Atmos.)]">$VAR[SigndeMediaFlagRoot]/audio/atmos.png</value>
+        <value condition="String.Contains(VideoPlayer.AudioCodec,atmos)">$VAR[SigndeMediaFlagRoot]/audio/atmos.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,truehd_atmos) | String.IsEqual(VideoPlayer.AudioCodec,eac3_ddp_atmos)">$VAR[SigndeMediaFlagRoot]/audio/atmos.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd_ma_x_imax) | [[String.IsEqual(VideoPlayer.AudioCodec,dtshd) | String.IsEqual(VideoPlayer.AudioCodec,dtshd_ma) | String.IsEqual(VideoPlayer.AudioCodec,dtshd_ma_x) | String.IsEqual(VideoPlayer.AudioCodec,dtsx) | String.IsEqual(VideoPlayer.AudioCodec,dts_x)] + [String.Contains(Player.FileNameAndPath,DTS-X) | String.Contains(Player.FileNameAndPath,DTSX) | String.Contains(Player.FileNameAndPath,DTS:X)] + String.Contains(Player.FileNameAndPath,IMAX)]">$VAR[SigndeMediaFlagRoot]/audio/dtshd_ma_x_imax.png</value>
+        <value condition="[String.IsEqual(VideoPlayer.AudioCodec,dtshd) | String.IsEqual(VideoPlayer.AudioCodec,dtshd_ma)] + [String.Contains(Player.FileNameAndPath,DTS-X) | String.Contains(Player.FileNameAndPath,DTSX) | String.Contains(Player.FileNameAndPath,DTS:X)]">$VAR[SigndeMediaFlagRoot]/audio/dtsx.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,dtshd_ma_x) | String.IsEqual(VideoPlayer.AudioCodec,dtsx) | String.IsEqual(VideoPlayer.AudioCodec,dts_x)">$VAR[SigndeMediaFlagRoot]/audio/dtsx.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,aif) | String.IsEqual(VideoPlayer.AudioCodec,aifc)">$VAR[SigndeMediaFlagRoot]/audio/aiff.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,dtsma)">$VAR[SigndeMediaFlagRoot]/audio/dtshd_ma.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,mp3float)">$VAR[SigndeMediaFlagRoot]/audio/mp3.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,ogg)">$VAR[SigndeMediaFlagRoot]/audio/vorbis.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,pcm_bluray)">$VAR[SigndeMediaFlagRoot]/audio/pcm.png</value>
+        <value condition="String.IsEqual(VideoPlayer.AudioCodec,wavpack)">$VAR[SigndeMediaFlagRoot]/audio/wv.png</value>
+        <value condition="!String.IsEmpty(VideoPlayer.AudioCodec)">$VAR[SigndeMediaFlagRoot]/audio/$INFO[VideoPlayer.AudioCodec].png</value>
+    </variable>
+
+    <variable name="Image_OSD_SourceVideoCodec">
+        <value condition="String.IsEqual(VideoPlayer.VideoCodec,av1)">$VAR[SigndeMediaFlagRoot]/source/av1.png</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoCodec,hev1)">$VAR[SigndeMediaFlagRoot]/source/hevc.png</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoCodec,mpeg1)">$VAR[SigndeMediaFlagRoot]/source/mpeg1video.png</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoCodec,mpeg2)">$VAR[SigndeMediaFlagRoot]/source/mpeg2video.png</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoCodec,vc-1)">$VAR[SigndeMediaFlagRoot]/source/vc1.png</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoCodec,vp8)">$VAR[SigndeMediaFlagRoot]/source/vp8.png</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoCodec,vp9) | String.IsEqual(VideoPlayer.VideoCodec,vp9.2) | String.IsEqual(VideoPlayer.VideoCodec,vp09)">$VAR[SigndeMediaFlagRoot]/source/vp9.png</value>
+        <value condition="String.IsEqual(VideoPlayer.VideoCodec,wmv)">$VAR[SigndeMediaFlagRoot]/source/wmv3.png</value>
+        <value condition="!String.IsEmpty(VideoPlayer.VideoCodec)">$VAR[SigndeMediaFlagRoot]/source/$INFO[VideoPlayer.VideoCodec].png</value>
+    </variable>
+
+    <!-- Playback flags describe the source even when VS10 converts the output. -->
+    <variable name="Image_OSD_SourceHDRType">
+        <value condition="String.Contains(Player.Process(video.source.hdr.type),Dolby Vision) + String.Contains(Player.Process(video.dovi.el.type),full)">$VAR[SigndeMediaFlagRoot]/hdr/dolbyvision_fel.png</value>
+        <value condition="String.Contains(Player.Process(video.source.hdr.type),Dolby Vision) + String.Contains(Player.Process(video.dovi.el.type),minimum)">$VAR[SigndeMediaFlagRoot]/hdr/dolbyvision_mel.png</value>
+        <value condition="String.Contains(Player.Process(video.source.hdr.type),Dolby Vision)">$VAR[SigndeMediaFlagRoot]/hdr/dolbyvision.png</value>
+        <value condition="String.Contains(Player.Process(video.source.hdr.type),HDR10) + !String.IsEqual(Player.Process(video.source.hdr.type),HDR10)">$VAR[SigndeMediaFlagRoot]/hdr/hdr10plus.png</value>
+        <value condition="String.IsEqual(Player.Process(video.source.hdr.type),HDR10)">$VAR[SigndeMediaFlagRoot]/hdr/hdr10.png</value>
+        <value condition="String.IsEqual(Player.Process(video.source.hdr.type),HLG)">$VAR[SigndeMediaFlagRoot]/hdr/hlg.png</value>
     </variable>
 
 </includes>

@@ -12,6 +12,7 @@
         <param name="window_id">Home</param>
     </include>
 
+    <onload condition="!Skin.HasSetting(Home.FirstRun)">Skin.SetBool(Footer.EnableCodecs)</onload>
     <onload condition="!Skin.HasSetting(Home.FirstRun)">Skin.SetBool(Hub.Home.DisableSubmenu)</onload>
     <onload condition="!Skin.HasSetting(Home.FirstRun)">Skin.SetString(Shortcuts.RebuildDateTime,FirstRun)</onload>
     <onload condition="!Skin.HasSetting(Home.FirstRun)">Skin.SetBool(Home.FirstRun)</onload>

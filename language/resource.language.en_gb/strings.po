@@ -747,11 +747,6 @@ msgctxt "#31163"
 msgid "Combined Flyer"
 msgstr ""
 
-#: /1080i/Includes_Views_Row.xml
-msgctxt "#31164"
-msgid "Row Placard"
-msgstr ""
-
 #: /1080i/SkinSettings.xml
 msgctxt "#31165"
 msgid "On pause"
@@ -780,11 +775,6 @@ msgstr ""
 #: /1080i/SkinSettings.xml
 msgctxt "#31171"
 msgid "On-screen keyboard size"
-msgstr ""
-
-#: /1080i/Includes_Actions.xml
-msgctxt "#31172"
-msgid "Placard"
 msgstr ""
 
 #: /1080i/SkinSettings.xml
@@ -2450,7 +2440,7 @@ msgstr ""
 
 #: /1080i/Dialog_DialogShortcuts.xml
 msgctxt "#31638"
-msgid "Hub type"
+msgid "Type"
 msgstr ""
 
 #: /1080i/Dialog_DialogShortcuts.xml
@@ -3199,13 +3189,13 @@ msgid "Movies, TV and next aired hubs with trending, popular and new items from 
 msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
-msgctxt "#31803"
-msgid "Review"
+msgctxt "#31802"
+msgid "Home screen preset"
 msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
-msgctxt "#31802"
-msgid "Home screen preset"
+msgctxt "#31803"
+msgid "Review"
 msgstr ""
 
 #: /1080i/Dialog_DialogSetupWizard.xml
@@ -3337,7 +3327,6 @@ msgstr ""
 msgctxt "#31837"
 msgid "Choose the icon shown for this item."
 msgstr ""
-
 
 #: /1080i/Dialog_DialogShortcuts.xml
 msgctxt "#31843"
@@ -3487,200 +3476,369 @@ msgctxt "#31876"
 msgid "Filter the skin settings by tag."
 msgstr ""
 
-msgctxt "#31900"
-msgid "Display mode"
+msgctxt "#31877"
+msgid "Choose the style of the search results of each content type. Content types set to Default and results without a content type use the Default style."
 msgstr ""
 
-msgctxt "#31901"
-msgid "Video mode"
-msgstr ""
-
-msgctxt "#31902"
-msgid "Color space"
-msgstr ""
-
-msgctxt "#31903"
-msgid "Mb/s"
-msgstr ""
-
-msgctxt "#31904"
-msgid "Video bit depth"
-msgstr ""
-
-msgctxt "#31905"
+msgctxt "#31878"
 msgid "Decoder"
 msgstr ""
 
+msgctxt "#31879"
+msgid "Output"
+msgstr ""
+
+msgctxt "#31880"
+msgid "Adjust"
+msgstr ""
+
+msgctxt "#31881"
+msgid "Select whether the item details are shown as flags with text, as pills with text, or as pills."
+msgstr ""
+
+msgctxt "#31882"
+msgid "Pill"
+msgstr ""
+
+msgctxt "#31883"
+msgid "Choose which ratings are shown for episodes."
+msgstr ""
+
+#: /1080i/Dialog_DialogSelect.xml
+msgctxt "#31884"
+msgid "Anime"
+msgstr ""
+
+#: /1080i/Dialog_DialogSubtitles.xml
+msgctxt "#31885"
+msgid "Change service"
+msgstr ""
+
+#: /1080i/Includes_Weather_Trend_UV.xml
+msgctxt "#31887"
+msgid "Very high"
+msgstr ""
+
+#: /1080i/Includes_Weather_Trend_UV.xml
+msgctxt "#31888"
+msgid "Moderate"
+msgstr ""
+
+#: /1080i/Includes_Weather_Trend_UV.xml
+msgctxt "#31889"
+msgid "Extreme"
+msgstr ""
+
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
+msgctxt "#31890"
+msgid "Icon style"
+msgstr ""
+
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
+msgctxt "#31891"
+msgid "Orbit"
+msgstr ""
+
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
+msgctxt "#31892"
+msgid "Filmstrip"
+msgstr ""
+
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
+msgctxt "#31893"
+msgid "Reflection"
+msgstr ""
+
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
+msgctxt "#31894"
+msgid "Select how genres, studios, countries and items without artwork are shown."
+msgstr ""
+
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
+msgctxt "#31895"
+msgid "Aperture"
+msgstr ""
+
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
+msgctxt "#31896"
+msgid "Contour"
+msgstr ""
+
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
+msgctxt "#31897"
+msgid "Halftone"
+msgstr ""
+
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
+msgctxt "#31898"
+msgid "Blueprint"
+msgstr ""
+
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
+msgctxt "#31899"
+msgid "Sunburst"
+msgstr ""
+
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
+msgctxt "#31900"
+msgid "Corner Arc"
+msgstr ""
+
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
+msgctxt "#31901"
+msgid "Fan"
+msgstr ""
+
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
+msgctxt "#31902"
+msgid "Reveal"
+msgstr ""
+
+#: /1080i/Custom_1138_Dialog_IconStyle.xml
+msgctxt "#31903"
+msgid "Wallpaper"
+msgstr ""
+
+#: /1080i/Dialog_DialogSetupWizard.xml
+msgctxt "#31904"
+msgid "Fullscreen rows without an info panel"
+msgstr ""
+
+#: /shortcuts/skinvariables-skinsettings.json
+msgctxt "#31905"
+msgid "Show the next enabled rating in place of one that is unavailable, instead of only the first ratings in the list."
+msgstr ""
+
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31906"
-msgid "VS10 | VP mode"
+msgid "Show the 3D tag in the item information for stereoscopic videos."
 msgstr ""
 
+#: /1080i/Dialog_DialogCustom.xml
 msgctxt "#31907"
-msgid "Processing"
+msgid "Flixart Visibility"
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31908"
-msgid "Video queue"
+msgid "One row of items below the details of the focused item."
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31909"
-msgid "Video queue data"
+msgid "Rows of items that fill the screen below a section heading."
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31910"
-msgid "Audio queue"
+msgid "One row of items below the details of the focused item, with categories above the row."
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31911"
-msgid "Audio queue data"
+msgid "Rows of items that fill the screen, with categories above them."
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31912"
-msgid "Kb/s"
+msgid "Items show square artwork with labels below."
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31913"
-msgid "Playback time"
+msgid "Items show landscape artwork with labels below."
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31914"
-msgid "Processor"
+msgid "Items show poster artwork."
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31915"
-msgid "Metadata"
+msgid "Items show round artwork."
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31916"
-msgid "Profile"
+msgid "Items show wide board artwork."
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31917"
-msgid "Level"
+msgid "The focused item opens out into a wide card."
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31918"
-msgid "RPU"
+msgid "Items show poster artwork with labels over the bottom edge."
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31919"
-msgid "Base Layer"
+msgid "A list of items beside a large panel with the focused item's artwork."
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31920"
-msgid "Enhancement Layer"
+msgid "A wide list of items beside the focused item's poster."
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31921"
-msgid "CMv2.9 -> CMv4.0"
+msgid "A list of items with artwork and a short plot, beside the focused item's poster."
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31922"
-msgid "Metadata"
+msgid "A short list of items below the details of the focused item, beside its landscape artwork."
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31923"
-msgid "Output format"
+msgid "A short list of items below the details of the focused item, beside its landscape and poster artwork."
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31924"
-msgid "Aspect ratio"
+msgid "A list of items beside the focused item's square artwork."
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31925"
-msgid "HDR10 MDL"
+msgid "A list of categories beside the items in the selected category, with artwork and a short plot."
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31926"
-msgid "HDR10 MaxCLL/FALL"
+msgid "Items with artwork and a short plot, with categories above them, beside the focused item's poster."
 msgstr ""
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31927"
-msgid "Media source"
+msgid "Play action"
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31928"
-msgid "Unknown"
+msgid "Context menu"
 msgstr ""
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31929"
-msgid "On"
+msgid "Browse action"
 msgstr ""
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31930"
-msgid "Off"
+msgid "Choose what happens when a playable library item in a widget is clicked."
 msgstr ""
 
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31931"
-msgid "Deinterlacing"
+msgid "Choose what happens when a library folder item, such as a show or album, in a widget is clicked."
 msgstr ""
 
+#: /1080i/Dialog_DialogShortcuts.xml
 msgctxt "#31932"
-msgid "Player cache"
+msgid "Choose the shortcut, path, label, icon and submenu of this hub."
 msgstr ""
 
+#: /1080i/Dialog_DialogShortcuts.xml
 msgctxt "#31933"
-msgid "N/A"
+msgid "Menu"
 msgstr ""
 
-msgctxt "#31934"
-msgid "Memory usage"
-msgstr ""
-
-msgctxt "#31935"
-msgid "Passthrough"
-msgstr ""
-
-msgctxt "#31936"
-msgid "AML FPS"
-msgstr ""
-
+#: /1080i/Includes_DialogInfo.xml
 msgctxt "#31937"
-msgid "Dolby Vision"
+msgid "Department"
 msgstr ""
 
+#: /1080i/Dialog_InfoLine.xml
 msgctxt "#31938"
-msgid "Metadata"
+msgid "Information line"
 msgstr ""
 
+#: /1080i/Dialog_InfoLine.xml
 msgctxt "#31939"
-msgid "HDR Static Metadata"
+msgid "of 10 units used"
 msgstr ""
 
+#: /1080i/Includes_Labels.xml
 msgctxt "#31940"
-msgid "cd/m²"
+msgid "Process Info"
 msgstr ""
 
+#: /1080i/DialogPlayerProcessInfo.xml
 msgctxt "#31941"
-msgid "RPU MDL"
+msgid "Change"
 msgstr ""
 
 msgctxt "#31942"
-msgid "RPU MaxCLL/FALL"
+msgid "Flag"
 msgstr ""
 
 msgctxt "#31943"
-msgid "FLL MIN / MAX / Ø"
+msgid "Rated"
 msgstr ""
 
 msgctxt "#31944"
-msgid "PQ  MIN / MAX / Ø"
+msgid "Runtime"
 msgstr ""
 
 msgctxt "#31945"
-msgid "12-bit"
+msgid "Lyrics add-on"
 msgstr ""
 
 msgctxt "#31946"
-msgid "Codec"
+msgid "Choose the lyrics add-on that the lyrics button in the music OSD opens. When none is chosen, the button asks the first time."
 msgstr ""
 
+#: /1080i/Includes_Views_Combined_Wall.xml
 msgctxt "#31947"
-msgid "Bitrate"
+msgid "Combined Wall Banner"
 msgstr ""
+
+msgctxt "#31838"
+msgid "Processor"
+msgstr ""
+
+msgctxt "#31839"
+msgid "Off"
+msgstr ""
+
+msgctxt "#31840"
+msgid "N/A"
+msgstr ""
+
+msgctxt "#31841"
+msgid "Memory usage"
+msgstr ""
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 msgctxt "#31948"
 msgid "VS10 status"
+msgstr ""
+
+msgctxt "#31949"
+msgid "Use scrolling plot textboxes"
+msgstr ""
+
+msgctxt "#31950"
+msgid "Let long plots scroll when Scroll textboxes is enabled. This can slow down browsing on Kodi 21."
 msgstr ""
 
 msgctxt "#31951"
@@ -3855,15 +4013,26 @@ msgctxt "#31993"
 msgid "running"
 msgstr ""
 
-msgctxt "#31945"
-msgid "Lyrics add-on"
+msgctxt "#31994"
+msgid "Show audio channel-layout artwork"
 msgstr ""
 
-msgctxt "#31946"
-msgid "Choose the lyrics add-on that the lyrics button in the music OSD opens. When none is chosen, the button asks the first time."
+msgctxt "#31995"
+msgid "Letterbox offset"
 msgstr ""
 
-#: /1080i/Includes_Views_Combined_Wall.xml
-msgctxt "#31947"
-msgid "Combined Wall Banner"
+msgctxt "#31996"
+msgid "Dialog normalization"
+msgstr ""
+
+msgctxt "#31997"
+msgid "L6 MDL"
+msgstr ""
+
+msgctxt "#31998"
+msgid "Source PQ"
+msgstr ""
+
+msgctxt "#31999"
+msgid "Objects"
 msgstr ""

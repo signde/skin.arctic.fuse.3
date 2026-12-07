@@ -604,6 +604,21 @@
                 "$LOCALIZE[19033]"
             ]
         },
+        "interface_codecs": {
+            "label": "$LOCALIZE[31207]",
+            "control": "radiobutton",
+            "group": "interface_footer",
+            "selected": "Skin.HasSetting(Footer.EnableCodecs)",
+            "onclick": [{"action": "Skin.ToggleSetting(Footer.EnableCodecs)"}]
+        },
+        "interface_monochrome_codecs": {
+            "label": "$LOCALIZE[31458]",
+            "control": "radiobutton",
+            "group": "interface_footer",
+            "visible": "Skin.HasSetting(Footer.EnableCodecs)",
+            "selected": "Skin.HasSetting(Footer.MonochromeCodecs)",
+            "onclick": [{"action": "Skin.ToggleSetting(Footer.MonochromeCodecs)"}]
+        },
         "interface_now_playing": {
             "label": "$LOCALIZE[31244]",
             "control": "radiobutton",
@@ -676,6 +691,18 @@
             ],
             "tags": [
                 "$LOCALIZE[19033]"
+            ]
+        },
+        "interface_scroll_plots": {
+            "label": "$LOCALIZE[31949]",
+            "control": "radiobutton",
+            "group": "interface_text",
+            "description": "$LOCALIZE[31950]",
+            "selected": "Skin.HasSetting(Plot.UseScrollingTextbox)",
+            "onclick": [
+                {
+                    "action": "Skin.ToggleSetting(Plot.UseScrollingTextbox)"
+                }
             ]
         },
         "interface_scroll_labels": {
