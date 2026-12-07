@@ -386,9 +386,10 @@
     <include name="Info_Line_Label">
         <param name="haspath">false</param>
         <param name="dbtype_count">1</param>
+        <param name="divider_visible">true</param>
         <definition>
             <include content="Info_Line_Divider">
-                <param name="visible">$PARAM[visible]</param>
+                <param name="visible">$PARAM[visible] + [$PARAM[divider_visible]]</param>
             </include>
             <control type="label">
                 <label fallback="$PARAM[label_fallback]">$PARAM[label]</label>
@@ -599,7 +600,7 @@
         <param name="fallback" />
         <param name="flag_width">71</param>
         <definition>
-            <include content="$PARAM[pill]" condition="Skin.String(InfoTags.Style)">
+            <include content="$PARAM[pill]" condition="!Skin.HasSetting(Footer.EnableCodecs) + Skin.String(InfoTags.Style)">
                 <param name="visible">$PARAM[visible]</param>
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="source">$PARAM[source]</param>
@@ -607,7 +608,7 @@
                 <param name="font">$PARAM[font]</param>
                 <param name="label">$PARAM[label]</param>
             </include>
-            <include content="Info_Line_Flag" condition="!Skin.String(InfoTags.Style)">
+            <include content="Info_Line_Flag" condition="!Skin.HasSetting(Footer.EnableCodecs) + !Skin.String(InfoTags.Style)">
                 <param name="visible">$PARAM[visible]</param>
                 <param name="flag">$PARAM[flag]</param>
                 <param name="fallback">$PARAM[fallback]</param>
@@ -778,13 +779,13 @@
                     </control>
 
                     <!-- Info Pill -->
-                    <include content="Info_Line_Flag" condition="!Skin.String(InfoTags.Style)">
+                    <include content="Info_Line_Flag" condition="!Skin.String(InfoTags.Style) + !Skin.HasSetting(Footer.EnableCodecs)">
                         <param name="flag">flags/$VAR[Color_Directory]/$INFO[$PARAM[source].VideoResolution,resolution/,.png]</param>
                         <param name="fallback">flags/$VAR[Color_Directory]/resolution/nfo.png</param>
                         <param name="width">66</param>
                         <param name="left">-10</param>
                     </include>
-                    <include content="Info_Line_VideoQuality_Resolution" condition="Skin.String(InfoTags.Style)">
+                    <include content="Info_Line_VideoQuality_Resolution" condition="Skin.String(InfoTags.Style) + !Skin.HasSetting(Footer.EnableCodecs)">
                         <param name="colordiffuse">$PARAM[colordiffuse]</param>
                         <param name="playable">[$PARAM[player] | String.IsEqual($PARAM[dbtype],movie) | String.IsEqual($PARAM[dbtype],episode)]</param>
                         <param name="is_8k">[Integer.IsGreater($PARAM[source].VideoResolution,2160) | String.IsEqual($PARAM[source].VideoResolution,8K)]</param>
@@ -835,14 +836,14 @@
             <include content="Info_Line_StarRating">
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="tags">Skin.String(InfoTags.Style,Pill)</param>
-                <param name="divider">Skin.String(InfoTags.Style,Text)</param>
+                <param name="divider">!Skin.HasSetting(Footer.EnableCodecs) + Skin.String(InfoTags.Style,Text)</param>
                 <param name="rating">$PARAM[source].Rating</param>
                 <param name="visible">$PARAM[visible] + !String.IsEmpty($PARAM[source].Rating) + String.IsEmpty($PARAM[source].UserRating)</param>
             </include>
             <include content="Info_Line_StarRating">
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="tags">Skin.String(InfoTags.Style,Pill)</param>
-                <param name="divider">Skin.String(InfoTags.Style,Text)</param>
+                <param name="divider">!Skin.HasSetting(Footer.EnableCodecs) + Skin.String(InfoTags.Style,Text)</param>
                 <param name="rating">$PARAM[source].UserRating</param>
                 <param name="visible">$PARAM[visible] + !String.IsEmpty($PARAM[source].UserRating)</param>
             </include>
@@ -850,10 +851,12 @@
     </include>
 
     <include name="InfoLine_Duration">
+        <param name="divider_visible">true</param>
         <definition>
             <include content="$PARAM[item]">
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="font">$PARAM[font]</param>
+                <param name="divider_visible">$PARAM[divider_visible]</param>
                 <param name="caption">$PARAM[caption]</param>
                 <param name="tint">$PARAM[tint]</param>
                 <param name="visible">$PARAM[visible] + !String.IsEmpty($PARAM[source].Duration) + !Integer.IsEqual($PARAM[source].Duration(h),0)</param>
@@ -862,6 +865,7 @@
             <include content="$PARAM[item]">
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="font">$PARAM[font]</param>
+                <param name="divider_visible">$PARAM[divider_visible]</param>
                 <param name="caption">$PARAM[caption]</param>
                 <param name="tint">$PARAM[tint]</param>
                 <param name="visible">$PARAM[visible] + !String.IsEmpty($PARAM[source].Duration) + Integer.IsEqual($PARAM[source].Duration(h),0)</param>
@@ -1573,4 +1577,24 @@
     </include>
 
 
+    <include name="Info_Line_Labels">
+        <definition>
+            <include content="InfoLine_VisibleLabels">
+                <param name="source">$PARAM[source]</param>
+                <param name="dbtype">$PARAM[dbtype]</param>
+                <param name="player">$PARAM[player]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="item">$PARAM[item]</param>
+                <param name="colordiffuse">$PARAM[colordiffuse]</param>
+                <param name="show_stars">[[false | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],movie)] | [$PARAM[player] + VideoPlayer.Content(movies)]] + !Skin.HasSetting(InfoLine.movie.DisableStars)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],tvshow)]] + !Skin.HasSetting(InfoLine.tvshow.DisableStars)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],season)]] + !Skin.HasSetting(InfoLine.season.DisableStars)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],set)]] + !Skin.HasSetting(InfoLine.set.DisableStars)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],episode)] | [$PARAM[player] + VideoPlayer.Content(episodes)]] + !Skin.HasSetting(InfoLine.episode.DisableStars)] | [[[!$PARAM[player] + $PARAM[pvr]] | [$PARAM[player] + VideoPlayer.Content(livetv)]] + !Skin.HasSetting(InfoLine.pvr.DisableStars)]] + [true]] + [!String.IsEmpty($PARAM[source].Rating) | !String.IsEmpty($PARAM[source].UserRating)]</param>
+                <param name="show_premiered">[false | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],movie)] | [$PARAM[player] + VideoPlayer.Content(movies)]] + [!Skin.HasSetting(InfoLine.movie.DisablePremiered) + !Skin.HasSetting(InfoLine.movie.EnableYear)]] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],tvshow)]] + [!Skin.HasSetting(InfoLine.tvshow.DisablePremiered) + !Skin.HasSetting(InfoLine.tvshow.EnableYear)]] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],season)]] + [!Skin.HasSetting(InfoLine.season.DisablePremiered) + !Skin.HasSetting(InfoLine.season.EnableYear)]] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],set)]] + [!Skin.HasSetting(InfoLine.set.DisablePremiered) + !Skin.HasSetting(InfoLine.set.EnableYear)]] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],episode)] | [$PARAM[player] + VideoPlayer.Content(episodes)]] + [!Skin.HasSetting(InfoLine.episode.DisablePremiered) + !Skin.HasSetting(InfoLine.episode.EnableYear)]] | [[[!$PARAM[player] + $PARAM[pvr]] | [$PARAM[player] + VideoPlayer.Content(livetv)]] + [!Skin.HasSetting(InfoLine.pvr.DisablePremiered) + !Skin.HasSetting(InfoLine.pvr.EnableYear)]]] + [!String.IsEmpty($PARAM[source].Premiered)]</param>
+                <param name="show_year">[false | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],movie)] | [$PARAM[player] + VideoPlayer.Content(movies)]] + Skin.HasSetting(InfoLine.movie.EnableYear)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],tvshow)]] + Skin.HasSetting(InfoLine.tvshow.EnableYear)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],season)]] + Skin.HasSetting(InfoLine.season.EnableYear)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],set)]] + Skin.HasSetting(InfoLine.set.EnableYear)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],episode)] | [$PARAM[player] + VideoPlayer.Content(episodes)]] + Skin.HasSetting(InfoLine.episode.EnableYear)] | [[[!$PARAM[player] + $PARAM[pvr]] | [$PARAM[player] + VideoPlayer.Content(livetv)]] + Skin.HasSetting(InfoLine.pvr.EnableYear)]] + [!String.IsEmpty($PARAM[source].Year)]</param>
+                <param name="show_mpaa_flag">[false | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],movie)] | [$PARAM[player] + VideoPlayer.Content(movies)]] + !Skin.HasSetting(InfoLine.movie.DisableMPAA)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],tvshow)]] + !Skin.HasSetting(InfoLine.tvshow.DisableMPAA)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],season)]] + !Skin.HasSetting(InfoLine.season.DisableMPAA)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],set)]] + !Skin.HasSetting(InfoLine.set.DisableMPAA)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],episode)] | [$PARAM[player] + VideoPlayer.Content(episodes)]] + !Skin.HasSetting(InfoLine.episode.DisableMPAA)] | [[[!$PARAM[player] + $PARAM[pvr]] | [$PARAM[player] + VideoPlayer.Content(livetv)]] + !Skin.HasSetting(InfoLine.pvr.DisableMPAA)]] + [!String.IsEmpty($PARAM[source].MPAA)]</param>
+                <param name="show_mpaa">[false | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],movie)] | [$PARAM[player] + VideoPlayer.Content(movies)]] + !Skin.HasSetting(InfoLine.movie.DisableMPAA)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],tvshow)]] + !Skin.HasSetting(InfoLine.tvshow.DisableMPAA)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],season)]] + !Skin.HasSetting(InfoLine.season.DisableMPAA)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],set)]] + !Skin.HasSetting(InfoLine.set.DisableMPAA)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],episode)] | [$PARAM[player] + VideoPlayer.Content(episodes)]] + !Skin.HasSetting(InfoLine.episode.DisableMPAA)] | [[[!$PARAM[player] + $PARAM[pvr]] | [$PARAM[player] + VideoPlayer.Content(livetv)]] + !Skin.HasSetting(InfoLine.pvr.DisableMPAA)]] + [!String.IsEmpty($PARAM[source].MPAA)]</param>
+                <param name="show_duration">[false | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],movie)] | [$PARAM[player] + VideoPlayer.Content(movies)]] + [!Skin.HasSetting(InfoLine.movie.DisableDuration) + !Skin.HasSetting(InfoLine.movie.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.movie.EnableDurationClock)]] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],tvshow)]] + [!Skin.HasSetting(InfoLine.tvshow.DisableDuration) + !Skin.HasSetting(InfoLine.tvshow.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.tvshow.EnableDurationClock)]] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],episode)] | [$PARAM[player] + VideoPlayer.Content(episodes)]] + [!Skin.HasSetting(InfoLine.episode.DisableDuration) + !Skin.HasSetting(InfoLine.episode.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.episode.EnableDurationClock)]] | [[[!$PARAM[player] + $PARAM[pvr]] | [$PARAM[player] + VideoPlayer.Content(livetv)]] + [!Skin.HasSetting(InfoLine.pvr.DisableDuration) + !Skin.HasSetting(InfoLine.pvr.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.pvr.EnableDurationClock)]]] + [true]</param>
+                <param name="show_minutes">[false | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],movie)] | [$PARAM[player] + VideoPlayer.Content(movies)]] + Skin.HasSetting(InfoLine.movie.EnableDurationMinutes)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],tvshow)]] + Skin.HasSetting(InfoLine.tvshow.EnableDurationMinutes)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],episode)] | [$PARAM[player] + VideoPlayer.Content(episodes)]] + Skin.HasSetting(InfoLine.episode.EnableDurationMinutes)] | [[[!$PARAM[player] + $PARAM[pvr]] | [$PARAM[player] + VideoPlayer.Content(livetv)]] + Skin.HasSetting(InfoLine.pvr.EnableDurationMinutes)]] + [!String.IsEmpty($PARAM[source].Duration)]</param>
+                <param name="show_clock">[false | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],movie)] | [$PARAM[player] + VideoPlayer.Content(movies)]] + Skin.HasSetting(InfoLine.movie.EnableDurationClock)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],tvshow)]] + Skin.HasSetting(InfoLine.tvshow.EnableDurationClock)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],episode)] | [$PARAM[player] + VideoPlayer.Content(episodes)]] + Skin.HasSetting(InfoLine.episode.EnableDurationClock)] | [[[!$PARAM[player] + $PARAM[pvr]] | [$PARAM[player] + VideoPlayer.Content(livetv)]] + Skin.HasSetting(InfoLine.pvr.EnableDurationClock)]] + [!String.IsEmpty($PARAM[source].Duration)]</param>
+            </include>
+        </definition>
+    </include>
 </includes>
