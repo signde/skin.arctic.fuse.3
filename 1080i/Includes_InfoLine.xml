@@ -3,7 +3,7 @@
 <includes>
     <include name="InfoLine_Badges">
         <definition>
-            <include content="Info_Line_Badge">
+            <include content="Info_Line_Badge" condition="$PARAM[show_codecs]">
                 <param name="visible">[false | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],movie)] | [$PARAM[player] + VideoPlayer.Content(movies)]] + Skin.HasSetting(InfoTags.EnableVideoCodec)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],episode)] | [$PARAM[player] + VideoPlayer.Content(episodes)]] + Skin.HasSetting(InfoTags.EnableVideoCodec)] | [[[!$PARAM[player] + $PARAM[pvr]] | [$PARAM[player] + VideoPlayer.Content(livetv)]] + Skin.HasSetting(InfoTags.EnableVideoCodec)]] + [!String.IsEmpty($PARAM[source].VideoCodec)]</param>
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="source">$PARAM[source]</param>
@@ -12,9 +12,10 @@
                 <param name="label">[UPPERCASE]$INFO[$PARAM[source].VideoCodec][/UPPERCASE]</param>
                 <param name="pill">Info_Line_Pill_Text</param>
                 <param name="flag">flags/$VAR[Color_Directory]/$INFO[$PARAM[source].VideoCodec,source/,.png]</param>
+                <param name="signde_flag">$VAR[SigndeInfoVideoCodec]</param>
                 <param name="fallback">flags/$VAR[Color_Directory]/source/default.png</param>
             </include>
-            <include content="Info_Line_Badge">
+            <include content="Info_Line_Badge" condition="$PARAM[show_codecs]">
                 <param name="visible">[false | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],movie)] | [$PARAM[player] + VideoPlayer.Content(movies)]] + Skin.HasSetting(InfoTags.EnableHDR)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],episode)] | [$PARAM[player] + VideoPlayer.Content(episodes)]] + Skin.HasSetting(InfoTags.EnableHDR)] | [[[!$PARAM[player] + $PARAM[pvr]] | [$PARAM[player] + VideoPlayer.Content(livetv)]] + Skin.HasSetting(InfoTags.EnableHDR)]] + [!String.IsEmpty($PARAM[source].HdrType)]</param>
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="source">$PARAM[source]</param>
@@ -23,9 +24,10 @@
                 <param name="label"></param>
                 <param name="pill">Info_Line_VideoQuality_HDRType</param>
                 <param name="flag">flags/$VAR[Color_Directory]/$INFO[$PARAM[source].HdrType,hdr/,.png]</param>
+                <param name="signde_flag">$VAR[SigndeInfoHdrType]</param>
                 <param name="flag_width">80</param>
             </include>
-            <include content="Info_Line_Badge">
+            <include content="Info_Line_Badge" condition="$PARAM[show_codecs]">
                 <param name="visible">[false | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],movie)] | [$PARAM[player] + VideoPlayer.Content(movies)]] + Skin.HasSetting(InfoTags.EnableVideoAspect)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],episode)] | [$PARAM[player] + VideoPlayer.Content(episodes)]] + Skin.HasSetting(InfoTags.EnableVideoAspect)] | [[[!$PARAM[player] + $PARAM[pvr]] | [$PARAM[player] + VideoPlayer.Content(livetv)]] + Skin.HasSetting(InfoTags.EnableVideoAspect)]] + [!String.IsEmpty($PARAM[source].VideoAspect)]</param>
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="source">$PARAM[source]</param>
@@ -34,8 +36,9 @@
                 <param name="label">$INFO[$PARAM[source].VideoAspect,,:1]</param>
                 <param name="pill">Info_Line_Pill_Text</param>
                 <param name="flag">flags/$VAR[Color_Directory]/$INFO[$PARAM[source].VideoAspect,aspectratio/,.png]</param>
+                <param name="signde_flag">$VAR[SigndeInfoVideoAspect]</param>
             </include>
-            <include content="Info_Line_Badge">
+            <include content="Info_Line_Badge" condition="$PARAM[show_codecs]">
                 <param name="visible">[false | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],movie)] | [$PARAM[player] + VideoPlayer.Content(movies)]] + Skin.HasSetting(InfoTags.Enable3D)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],episode)] | [$PARAM[player] + VideoPlayer.Content(episodes)]] + Skin.HasSetting(InfoTags.Enable3D)] | [[[!$PARAM[player] + $PARAM[pvr]] | [$PARAM[player] + VideoPlayer.Content(livetv)]] + Skin.HasSetting(InfoTags.Enable3D)]] + [$PARAM[stereo]]</param>
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="source">$PARAM[source]</param>
@@ -44,8 +47,9 @@
                 <param name="label">3D</param>
                 <param name="pill">Info_Line_Pill_Text</param>
                 <param name="flag">flags/$VAR[Color_Directory]/resolution/3D.png</param>
+                <param name="signde_flag">flags/$VAR[Color_Directory]/resolution/3D.png</param>
             </include>
-            <include content="Info_Line_Badge">
+            <include content="Info_Line_Badge" condition="$PARAM[show_codecs]">
                 <param name="visible">[false | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],movie)] | [$PARAM[player] + VideoPlayer.Content(movies)]] + Skin.HasSetting(InfoTags.EnableAudioChannels)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],episode)] | [$PARAM[player] + VideoPlayer.Content(episodes)]] + Skin.HasSetting(InfoTags.EnableAudioChannels)] | [[[!$PARAM[player] + $PARAM[pvr]] | [$PARAM[player] + VideoPlayer.Content(livetv)]] + Skin.HasSetting(InfoTags.EnableAudioChannels)]] + [!String.IsEmpty($PARAM[source].AudioChannels) + !Integer.IsEqual($PARAM[source].AudioChannels,9)]</param>
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="source">$PARAM[source]</param>
@@ -54,9 +58,10 @@
                 <param name="label"></param>
                 <param name="pill">Info_Line_AudioChannels_Resolution</param>
                 <param name="flag">flags/$VAR[Color_Directory]/$INFO[$PARAM[source].AudioChannels,channels/,.png]</param>
+                <param name="signde_flag">$VAR[SigndeInfoAudioChannels]</param>
                 <param name="flag_width">98</param>
             </include>
-            <include content="Info_Line_Badge">
+            <include content="Info_Line_Badge" condition="$PARAM[show_codecs]">
                 <param name="visible">[false | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],movie)] | [$PARAM[player] + VideoPlayer.Content(movies)]] + Skin.HasSetting(InfoTags.EnableAudioCodec)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],episode)] | [$PARAM[player] + VideoPlayer.Content(episodes)]] + Skin.HasSetting(InfoTags.EnableAudioCodec)] | [[[!$PARAM[player] + $PARAM[pvr]] | [$PARAM[player] + VideoPlayer.Content(livetv)]] + Skin.HasSetting(InfoTags.EnableAudioCodec)]] + [!String.IsEmpty($PARAM[source].AudioCodec)]</param>
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="source">$PARAM[source]</param>
@@ -65,8 +70,10 @@
                 <param name="label">[UPPERCASE]$INFO[$PARAM[source].AudioCodec][/UPPERCASE]</param>
                 <param name="pill">Info_Line_Pill_Text</param>
                 <param name="flag">flags/$VAR[Color_Directory]/$INFO[$PARAM[source].AudioCodec,audio/,.png]</param>
+                <param name="signde_flag">$VAR[SigndeInfoAudioCodec]</param>
             </include>
             <include content="InfoLine_Stars">
+                <param name="show_codecs">$PARAM[show_codecs]</param>
                 <param name="visible">[false | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],movie)] | [$PARAM[player] + VideoPlayer.Content(movies)]] + !Skin.HasSetting(InfoLine.movie.DisableStars)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],tvshow)]] + !Skin.HasSetting(InfoLine.tvshow.DisableStars)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],season)]] + !Skin.HasSetting(InfoLine.season.DisableStars)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],set)]] + !Skin.HasSetting(InfoLine.set.DisableStars)] | [[[!$PARAM[player] + String.IsEqual($PARAM[dbtype],episode)] | [$PARAM[player] + VideoPlayer.Content(episodes)]] + !Skin.HasSetting(InfoLine.episode.DisableStars)] | [[[!$PARAM[player] + $PARAM[pvr]] | [$PARAM[player] + VideoPlayer.Content(livetv)]] + !Skin.HasSetting(InfoLine.pvr.DisableStars)]] + [true]</param>
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="source">$PARAM[source]</param>
@@ -80,7 +87,7 @@
         <definition>
             <include content="$PARAM[item]">
                 <param name="visible">$PARAM[show_premiered]</param>
-                <param name="divider_visible">!Skin.HasSetting(Footer.EnableCodecs) | [$PARAM[show_stars]]</param>
+                <param name="divider_visible">$PARAM[show_codecs] | [$PARAM[show_stars]]</param>
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="source">$PARAM[source]</param>
                 <param name="item">$PARAM[item]</param>
@@ -91,7 +98,7 @@
             </include>
             <include content="$PARAM[item]">
                 <param name="visible">$PARAM[show_year]</param>
-                <param name="divider_visible">!Skin.HasSetting(Footer.EnableCodecs) | [$PARAM[show_stars]] | [$PARAM[show_premiered]]</param>
+                <param name="divider_visible">$PARAM[show_codecs] | [$PARAM[show_stars]] | [$PARAM[show_premiered]]</param>
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="source">$PARAM[source]</param>
                 <param name="item">$PARAM[item]</param>
@@ -101,8 +108,8 @@
                 <param name="tint">date</param>
             </include>
             <include content="Info_Line_Caption_MPAA" condition="!Skin.String(InfoTags.Style)">
-                <param name="visible">$PARAM[show_mpaa_flag]</param>
-                <param name="divider_visible">!Skin.HasSetting(Footer.EnableCodecs) | [$PARAM[show_stars]] | [$PARAM[show_premiered]] | [$PARAM[show_year]]</param>
+                <param name="visible">$PARAM[show_mpaa]</param>
+                <param name="divider_visible">$PARAM[show_codecs] | [$PARAM[show_stars]] | [$PARAM[show_premiered]] | [$PARAM[show_year]]</param>
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="source">$PARAM[source]</param>
                 <param name="caption">$LOCALIZE[31943]</param>
@@ -111,7 +118,7 @@
             </include>
             <include content="$PARAM[item]" condition="Skin.String(InfoTags.Style)">
                 <param name="visible">$PARAM[show_mpaa]</param>
-                <param name="divider_visible">!Skin.HasSetting(Footer.EnableCodecs) | [$PARAM[show_stars]] | [$PARAM[show_premiered]] | [$PARAM[show_year]]</param>
+                <param name="divider_visible">$PARAM[show_codecs] | [$PARAM[show_stars]] | [$PARAM[show_premiered]] | [$PARAM[show_year]]</param>
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="source">$PARAM[source]</param>
                 <param name="item">$PARAM[item]</param>
@@ -123,7 +130,7 @@
             </include>
             <include content="InfoLine_Duration">
                 <param name="visible">$PARAM[show_duration]</param>
-                <param name="divider_visible">!Skin.HasSetting(Footer.EnableCodecs) | [$PARAM[show_stars]] | [$PARAM[show_premiered]] | [$PARAM[show_year]] | [$PARAM[show_mpaa]]</param>
+                <param name="divider_visible">$PARAM[show_codecs] | [$PARAM[show_stars]] | [$PARAM[show_premiered]] | [$PARAM[show_year]] | [$PARAM[show_mpaa]]</param>
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="source">$PARAM[source]</param>
                 <param name="item">$PARAM[item]</param>
@@ -133,26 +140,15 @@
                 <param name="tint">runtime</param>
             </include>
             <include content="$PARAM[item]">
-                <param name="visible">$PARAM[show_minutes]</param>
-                <param name="divider_visible">!Skin.HasSetting(Footer.EnableCodecs) | [$PARAM[show_stars]] | [$PARAM[show_premiered]] | [$PARAM[show_year]] | [$PARAM[show_mpaa]] | [$PARAM[show_duration]]</param>
+                <param name="visible">[false | [[[!$PARAM[player] + $PARAM[pvr]] | [$PARAM[player] + VideoPlayer.Content(livetv)]] + Skin.HasSetting(InfoLine.pvr.EnableMediaProviders)]] + [!String.IsEmpty($PARAM[source].MediaProviders) | !String.IsEmpty($PARAM[source].Property(mediaproviders))]</param>
+                <param name="divider_visible">$PARAM[show_codecs] | [$PARAM[show_stars]] | [$PARAM[show_premiered]] | [$PARAM[show_year]] | [$PARAM[show_mpaa]] | [$PARAM[show_duration]]</param>
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="source">$PARAM[source]</param>
                 <param name="item">$PARAM[item]</param>
                 <param name="font">$PARAM[font]</param>
-                <param name="label">$INFO[$PARAM[source].Duration(mins),, $LOCALIZE[31073]]</param>
-                <param name="caption">$LOCALIZE[31944]</param>
-                <param name="tint">runtime</param>
-            </include>
-            <include content="$PARAM[item]">
-                <param name="visible">$PARAM[show_clock]</param>
-                <param name="divider_visible">!Skin.HasSetting(Footer.EnableCodecs) | [$PARAM[show_stars]] | [$PARAM[show_premiered]] | [$PARAM[show_year]] | [$PARAM[show_mpaa]] | [$PARAM[show_duration]] | [$PARAM[show_minutes]]</param>
-                <param name="colordiffuse">$PARAM[colordiffuse]</param>
-                <param name="source">$PARAM[source]</param>
-                <param name="item">$PARAM[item]</param>
-                <param name="font">$PARAM[font]</param>
-                <param name="label">$INFO[$PARAM[source].Duration(hh:mm)]</param>
-                <param name="caption">$LOCALIZE[31944]</param>
-                <param name="tint">runtime</param>
+                <param name="label">$INFO[$PARAM[source].MediaProviders]$INFO[$PARAM[source].Property(mediaproviders)]</param>
+                <param name="caption">$LOCALIZE[19334]</param>
+                <param name="tint">provider</param>
             </include>
         </definition>
     </include>
@@ -189,16 +185,11 @@
         <value condition="!Skin.HasSetting(InfoLine.movie.DisableMPAA) + Skin.String(InfoTags.Style)">MPAA=Skin.SetBool(InfoLine.movie.DisableMPAA)||MPAA=Skin.SetBool(InfoLine.movie.DisableMPAA)||</value>
     </variable>
     <variable name="InfoLine_Units_movie_Duration">
-        <value condition="[!Skin.HasSetting(InfoLine.movie.DisableDuration) + !Skin.HasSetting(InfoLine.movie.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.movie.EnableDurationClock)]">Duration=Skin.SetBool(InfoLine.movie.DisableDuration)||Duration=Skin.SetBool(InfoLine.movie.DisableDuration)||</value>
-    </variable>
-    <variable name="InfoLine_Units_movie_DurationMinutes">
-        <value condition="Skin.HasSetting(InfoLine.movie.EnableDurationMinutes)">DurationMinutes=Skin.Reset(InfoLine.movie.EnableDurationMinutes)||</value>
-    </variable>
-    <variable name="InfoLine_Units_movie_DurationClock">
-        <value condition="Skin.HasSetting(InfoLine.movie.EnableDurationClock)">DurationClock=Skin.Reset(InfoLine.movie.EnableDurationClock)||</value>
+        <value condition="!Skin.HasSetting(InfoLine.movie.DisableDuration) + !Skin.String(InfoTags.DurationStyle)">Duration=Skin.SetBool(InfoLine.movie.DisableDuration)||Duration=Skin.SetBool(InfoLine.movie.DisableDuration)||</value>
+        <value condition="!Skin.HasSetting(InfoLine.movie.DisableDuration) + Skin.String(InfoTags.DurationStyle)">Duration=Skin.SetBool(InfoLine.movie.DisableDuration)||</value>
     </variable>
     <variable name="InfoLine_Units_movie">
-        <value>$VAR[InfoLine_Units_movie_VideoCodec]$VAR[InfoLine_Units_movie_HDR]$VAR[InfoLine_Units_movie_VideoAspect]$VAR[InfoLine_Units_movie_Stereo]$VAR[InfoLine_Units_movie_Audio]$VAR[InfoLine_Units_movie_AudioCodec]$VAR[InfoLine_Units_movie_Stars]$VAR[InfoLine_Units_movie_Premiered]$VAR[InfoLine_Units_movie_Year]$VAR[InfoLine_Units_movie_MPAA]$VAR[InfoLine_Units_movie_Duration]$VAR[InfoLine_Units_movie_DurationMinutes]$VAR[InfoLine_Units_movie_DurationClock]</value>
+        <value>$VAR[InfoLine_Units_movie_VideoCodec]$VAR[InfoLine_Units_movie_HDR]$VAR[InfoLine_Units_movie_VideoAspect]$VAR[InfoLine_Units_movie_Stereo]$VAR[InfoLine_Units_movie_Audio]$VAR[InfoLine_Units_movie_AudioCodec]$VAR[InfoLine_Units_movie_Stars]$VAR[InfoLine_Units_movie_Premiered]$VAR[InfoLine_Units_movie_Year]$VAR[InfoLine_Units_movie_MPAA]$VAR[InfoLine_Units_movie_Duration]</value>
     </variable>
     <include name="InfoLine_Count_movie">
         <item>
@@ -277,22 +268,12 @@
         </item>
         <item>
             <label>1</label>
-            <visible>[!Skin.HasSetting(InfoLine.movie.DisableDuration) + !Skin.HasSetting(InfoLine.movie.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.movie.EnableDurationClock)]</visible>
+            <visible>!Skin.HasSetting(InfoLine.movie.DisableDuration)</visible>
             <onclick>noop</onclick>
         </item>
         <item>
             <label>2</label>
-            <visible>[!Skin.HasSetting(InfoLine.movie.DisableDuration) + !Skin.HasSetting(InfoLine.movie.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.movie.EnableDurationClock)]</visible>
-            <onclick>noop</onclick>
-        </item>
-        <item>
-            <label>1</label>
-            <visible>Skin.HasSetting(InfoLine.movie.EnableDurationMinutes)</visible>
-            <onclick>noop</onclick>
-        </item>
-        <item>
-            <label>1</label>
-            <visible>Skin.HasSetting(InfoLine.movie.EnableDurationClock)</visible>
+            <visible>!Skin.HasSetting(InfoLine.movie.DisableDuration) + [!Skin.String(InfoTags.DurationStyle)]</visible>
             <onclick>noop</onclick>
         </item>
     </include>
@@ -470,52 +451,32 @@
             <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=movie,reserved=MPAA,room=7,enable_item=Skin.Reset(InfoLine.movie.DisableMPAA))</onclick>
         </item>
         <item>
-            <label>$LOCALIZE[180] ($LOCALIZE[31074] $LOCALIZE[31073]) [••]</label>
+            <label>$LOCALIZE[180] [••]</label>
             <icon>special://skin/extras/icons/clock.png</icon>
             <property name="disabled">false</property>
-            <visible>[!Skin.HasSetting(InfoLine.movie.DisableDuration) + !Skin.HasSetting(InfoLine.movie.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.movie.EnableDurationClock)]</visible>
-            <onclick>Skin.Reset(InfoLine.movie.EnableDurationMinutes)</onclick>
-            <onclick>Skin.Reset(InfoLine.movie.EnableDurationClock)</onclick>
+            <visible>!Skin.HasSetting(InfoLine.movie.DisableDuration) + !Skin.String(InfoTags.DurationStyle)</visible>
             <onclick>Skin.SetBool(InfoLine.movie.DisableDuration)</onclick>
         </item>
         <item>
-            <label>$LOCALIZE[180] ($LOCALIZE[31074] $LOCALIZE[31073]) [••]</label>
+            <label>$LOCALIZE[180] [••]</label>
             <icon>special://skin/extras/icons/clock.png</icon>
             <property name="disabled">true</property>
-            <visible>![[!Skin.HasSetting(InfoLine.movie.DisableDuration) + !Skin.HasSetting(InfoLine.movie.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.movie.EnableDurationClock)]]</visible>
-            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=movie,reserved=Duration|DurationMinutes|DurationClock,room=7,enable_item=Skin.Reset(InfoLine.movie.EnableDurationMinutes)||Skin.Reset(InfoLine.movie.EnableDurationClock)||Skin.Reset(InfoLine.movie.DisableDuration))</onclick>
+            <visible>![!Skin.HasSetting(InfoLine.movie.DisableDuration)] + !Skin.String(InfoTags.DurationStyle)</visible>
+            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=movie,reserved=Duration,room=7,enable_item=Skin.Reset(InfoLine.movie.DisableDuration))</onclick>
         </item>
         <item>
-            <label>$LOCALIZE[180] ($LOCALIZE[31073]) [•]</label>
+            <label>$LOCALIZE[180] [•]</label>
             <icon>special://skin/extras/icons/clock.png</icon>
             <property name="disabled">false</property>
-            <visible>Skin.HasSetting(InfoLine.movie.EnableDurationMinutes)</visible>
+            <visible>!Skin.HasSetting(InfoLine.movie.DisableDuration) + Skin.String(InfoTags.DurationStyle)</visible>
             <onclick>Skin.SetBool(InfoLine.movie.DisableDuration)</onclick>
-            <onclick>Skin.Reset(InfoLine.movie.EnableDurationClock)</onclick>
-            <onclick>Skin.Reset(InfoLine.movie.EnableDurationMinutes)</onclick>
         </item>
         <item>
-            <label>$LOCALIZE[180] ($LOCALIZE[31073]) [•]</label>
+            <label>$LOCALIZE[180] [•]</label>
             <icon>special://skin/extras/icons/clock.png</icon>
             <property name="disabled">true</property>
-            <visible>![Skin.HasSetting(InfoLine.movie.EnableDurationMinutes)]</visible>
-            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=movie,reserved=DurationMinutes|Duration|DurationClock,room=8,enable_item=Skin.SetBool(InfoLine.movie.DisableDuration)||Skin.Reset(InfoLine.movie.EnableDurationClock)||Skin.SetBool(InfoLine.movie.EnableDurationMinutes))</onclick>
-        </item>
-        <item>
-            <label>$LOCALIZE[180] (hh:mm) [•]</label>
-            <icon>special://skin/extras/icons/clock.png</icon>
-            <property name="disabled">false</property>
-            <visible>Skin.HasSetting(InfoLine.movie.EnableDurationClock)</visible>
-            <onclick>Skin.SetBool(InfoLine.movie.DisableDuration)</onclick>
-            <onclick>Skin.Reset(InfoLine.movie.EnableDurationMinutes)</onclick>
-            <onclick>Skin.Reset(InfoLine.movie.EnableDurationClock)</onclick>
-        </item>
-        <item>
-            <label>$LOCALIZE[180] (hh:mm) [•]</label>
-            <icon>special://skin/extras/icons/clock.png</icon>
-            <property name="disabled">true</property>
-            <visible>![Skin.HasSetting(InfoLine.movie.EnableDurationClock)]</visible>
-            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=movie,reserved=DurationClock|Duration|DurationMinutes,room=8,enable_item=Skin.SetBool(InfoLine.movie.DisableDuration)||Skin.Reset(InfoLine.movie.EnableDurationMinutes)||Skin.SetBool(InfoLine.movie.EnableDurationClock))</onclick>
+            <visible>![!Skin.HasSetting(InfoLine.movie.DisableDuration)] + Skin.String(InfoTags.DurationStyle)</visible>
+            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=movie,reserved=Duration,room=8,enable_item=Skin.Reset(InfoLine.movie.DisableDuration))</onclick>
         </item>
     </include>
     <variable name="InfoLine_Units_tvshow_Stars">
@@ -532,16 +493,11 @@
         <value condition="!Skin.HasSetting(InfoLine.tvshow.DisableMPAA) + Skin.String(InfoTags.Style)">MPAA=Skin.SetBool(InfoLine.tvshow.DisableMPAA)||MPAA=Skin.SetBool(InfoLine.tvshow.DisableMPAA)||</value>
     </variable>
     <variable name="InfoLine_Units_tvshow_Duration">
-        <value condition="[!Skin.HasSetting(InfoLine.tvshow.DisableDuration) + !Skin.HasSetting(InfoLine.tvshow.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.tvshow.EnableDurationClock)]">Duration=Skin.SetBool(InfoLine.tvshow.DisableDuration)||Duration=Skin.SetBool(InfoLine.tvshow.DisableDuration)||</value>
-    </variable>
-    <variable name="InfoLine_Units_tvshow_DurationMinutes">
-        <value condition="Skin.HasSetting(InfoLine.tvshow.EnableDurationMinutes)">DurationMinutes=Skin.Reset(InfoLine.tvshow.EnableDurationMinutes)||</value>
-    </variable>
-    <variable name="InfoLine_Units_tvshow_DurationClock">
-        <value condition="Skin.HasSetting(InfoLine.tvshow.EnableDurationClock)">DurationClock=Skin.Reset(InfoLine.tvshow.EnableDurationClock)||</value>
+        <value condition="!Skin.HasSetting(InfoLine.tvshow.DisableDuration) + !Skin.String(InfoTags.DurationStyle)">Duration=Skin.SetBool(InfoLine.tvshow.DisableDuration)||Duration=Skin.SetBool(InfoLine.tvshow.DisableDuration)||</value>
+        <value condition="!Skin.HasSetting(InfoLine.tvshow.DisableDuration) + Skin.String(InfoTags.DurationStyle)">Duration=Skin.SetBool(InfoLine.tvshow.DisableDuration)||</value>
     </variable>
     <variable name="InfoLine_Units_tvshow">
-        <value>$VAR[InfoLine_Units_tvshow_Stars]$VAR[InfoLine_Units_tvshow_Premiered]$VAR[InfoLine_Units_tvshow_Year]$VAR[InfoLine_Units_tvshow_MPAA]$VAR[InfoLine_Units_tvshow_Duration]$VAR[InfoLine_Units_tvshow_DurationMinutes]$VAR[InfoLine_Units_tvshow_DurationClock]</value>
+        <value>$VAR[InfoLine_Units_tvshow_Stars]$VAR[InfoLine_Units_tvshow_Premiered]$VAR[InfoLine_Units_tvshow_Year]$VAR[InfoLine_Units_tvshow_MPAA]$VAR[InfoLine_Units_tvshow_Duration]</value>
     </variable>
     <include name="InfoLine_Count_tvshow">
         <item>
@@ -585,22 +541,12 @@
         </item>
         <item>
             <label>1</label>
-            <visible>[!Skin.HasSetting(InfoLine.tvshow.DisableDuration) + !Skin.HasSetting(InfoLine.tvshow.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.tvshow.EnableDurationClock)]</visible>
+            <visible>!Skin.HasSetting(InfoLine.tvshow.DisableDuration)</visible>
             <onclick>noop</onclick>
         </item>
         <item>
             <label>2</label>
-            <visible>[!Skin.HasSetting(InfoLine.tvshow.DisableDuration) + !Skin.HasSetting(InfoLine.tvshow.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.tvshow.EnableDurationClock)]</visible>
-            <onclick>noop</onclick>
-        </item>
-        <item>
-            <label>1</label>
-            <visible>Skin.HasSetting(InfoLine.tvshow.EnableDurationMinutes)</visible>
-            <onclick>noop</onclick>
-        </item>
-        <item>
-            <label>1</label>
-            <visible>Skin.HasSetting(InfoLine.tvshow.EnableDurationClock)</visible>
+            <visible>!Skin.HasSetting(InfoLine.tvshow.DisableDuration) + [!Skin.String(InfoTags.DurationStyle)]</visible>
             <onclick>noop</onclick>
         </item>
     </include>
@@ -678,52 +624,32 @@
             <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=tvshow,reserved=MPAA,room=7,enable_item=Skin.Reset(InfoLine.tvshow.DisableMPAA))</onclick>
         </item>
         <item>
-            <label>$LOCALIZE[180] ($LOCALIZE[31074] $LOCALIZE[31073]) [••]</label>
+            <label>$LOCALIZE[180] [••]</label>
             <icon>special://skin/extras/icons/clock.png</icon>
             <property name="disabled">false</property>
-            <visible>[!Skin.HasSetting(InfoLine.tvshow.DisableDuration) + !Skin.HasSetting(InfoLine.tvshow.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.tvshow.EnableDurationClock)]</visible>
-            <onclick>Skin.Reset(InfoLine.tvshow.EnableDurationMinutes)</onclick>
-            <onclick>Skin.Reset(InfoLine.tvshow.EnableDurationClock)</onclick>
+            <visible>!Skin.HasSetting(InfoLine.tvshow.DisableDuration) + !Skin.String(InfoTags.DurationStyle)</visible>
             <onclick>Skin.SetBool(InfoLine.tvshow.DisableDuration)</onclick>
         </item>
         <item>
-            <label>$LOCALIZE[180] ($LOCALIZE[31074] $LOCALIZE[31073]) [••]</label>
+            <label>$LOCALIZE[180] [••]</label>
             <icon>special://skin/extras/icons/clock.png</icon>
             <property name="disabled">true</property>
-            <visible>![[!Skin.HasSetting(InfoLine.tvshow.DisableDuration) + !Skin.HasSetting(InfoLine.tvshow.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.tvshow.EnableDurationClock)]]</visible>
-            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=tvshow,reserved=Duration|DurationMinutes|DurationClock,room=7,enable_item=Skin.Reset(InfoLine.tvshow.EnableDurationMinutes)||Skin.Reset(InfoLine.tvshow.EnableDurationClock)||Skin.Reset(InfoLine.tvshow.DisableDuration))</onclick>
+            <visible>![!Skin.HasSetting(InfoLine.tvshow.DisableDuration)] + !Skin.String(InfoTags.DurationStyle)</visible>
+            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=tvshow,reserved=Duration,room=7,enable_item=Skin.Reset(InfoLine.tvshow.DisableDuration))</onclick>
         </item>
         <item>
-            <label>$LOCALIZE[180] ($LOCALIZE[31073]) [•]</label>
+            <label>$LOCALIZE[180] [•]</label>
             <icon>special://skin/extras/icons/clock.png</icon>
             <property name="disabled">false</property>
-            <visible>Skin.HasSetting(InfoLine.tvshow.EnableDurationMinutes)</visible>
+            <visible>!Skin.HasSetting(InfoLine.tvshow.DisableDuration) + Skin.String(InfoTags.DurationStyle)</visible>
             <onclick>Skin.SetBool(InfoLine.tvshow.DisableDuration)</onclick>
-            <onclick>Skin.Reset(InfoLine.tvshow.EnableDurationClock)</onclick>
-            <onclick>Skin.Reset(InfoLine.tvshow.EnableDurationMinutes)</onclick>
         </item>
         <item>
-            <label>$LOCALIZE[180] ($LOCALIZE[31073]) [•]</label>
+            <label>$LOCALIZE[180] [•]</label>
             <icon>special://skin/extras/icons/clock.png</icon>
             <property name="disabled">true</property>
-            <visible>![Skin.HasSetting(InfoLine.tvshow.EnableDurationMinutes)]</visible>
-            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=tvshow,reserved=DurationMinutes|Duration|DurationClock,room=8,enable_item=Skin.SetBool(InfoLine.tvshow.DisableDuration)||Skin.Reset(InfoLine.tvshow.EnableDurationClock)||Skin.SetBool(InfoLine.tvshow.EnableDurationMinutes))</onclick>
-        </item>
-        <item>
-            <label>$LOCALIZE[180] (hh:mm) [•]</label>
-            <icon>special://skin/extras/icons/clock.png</icon>
-            <property name="disabled">false</property>
-            <visible>Skin.HasSetting(InfoLine.tvshow.EnableDurationClock)</visible>
-            <onclick>Skin.SetBool(InfoLine.tvshow.DisableDuration)</onclick>
-            <onclick>Skin.Reset(InfoLine.tvshow.EnableDurationMinutes)</onclick>
-            <onclick>Skin.Reset(InfoLine.tvshow.EnableDurationClock)</onclick>
-        </item>
-        <item>
-            <label>$LOCALIZE[180] (hh:mm) [•]</label>
-            <icon>special://skin/extras/icons/clock.png</icon>
-            <property name="disabled">true</property>
-            <visible>![Skin.HasSetting(InfoLine.tvshow.EnableDurationClock)]</visible>
-            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=tvshow,reserved=DurationClock|Duration|DurationMinutes,room=8,enable_item=Skin.SetBool(InfoLine.tvshow.DisableDuration)||Skin.Reset(InfoLine.tvshow.EnableDurationMinutes)||Skin.SetBool(InfoLine.tvshow.EnableDurationClock))</onclick>
+            <visible>![!Skin.HasSetting(InfoLine.tvshow.DisableDuration)] + Skin.String(InfoTags.DurationStyle)</visible>
+            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=tvshow,reserved=Duration,room=8,enable_item=Skin.Reset(InfoLine.tvshow.DisableDuration))</onclick>
         </item>
     </include>
     <variable name="InfoLine_Units_season_Stars">
@@ -1021,16 +947,11 @@
         <value condition="!Skin.HasSetting(InfoLine.episode.DisableMPAA) + Skin.String(InfoTags.Style)">MPAA=Skin.SetBool(InfoLine.episode.DisableMPAA)||MPAA=Skin.SetBool(InfoLine.episode.DisableMPAA)||</value>
     </variable>
     <variable name="InfoLine_Units_episode_Duration">
-        <value condition="[!Skin.HasSetting(InfoLine.episode.DisableDuration) + !Skin.HasSetting(InfoLine.episode.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.episode.EnableDurationClock)]">Duration=Skin.SetBool(InfoLine.episode.DisableDuration)||Duration=Skin.SetBool(InfoLine.episode.DisableDuration)||</value>
-    </variable>
-    <variable name="InfoLine_Units_episode_DurationMinutes">
-        <value condition="Skin.HasSetting(InfoLine.episode.EnableDurationMinutes)">DurationMinutes=Skin.Reset(InfoLine.episode.EnableDurationMinutes)||</value>
-    </variable>
-    <variable name="InfoLine_Units_episode_DurationClock">
-        <value condition="Skin.HasSetting(InfoLine.episode.EnableDurationClock)">DurationClock=Skin.Reset(InfoLine.episode.EnableDurationClock)||</value>
+        <value condition="!Skin.HasSetting(InfoLine.episode.DisableDuration) + !Skin.String(InfoTags.DurationStyle)">Duration=Skin.SetBool(InfoLine.episode.DisableDuration)||Duration=Skin.SetBool(InfoLine.episode.DisableDuration)||</value>
+        <value condition="!Skin.HasSetting(InfoLine.episode.DisableDuration) + Skin.String(InfoTags.DurationStyle)">Duration=Skin.SetBool(InfoLine.episode.DisableDuration)||</value>
     </variable>
     <variable name="InfoLine_Units_episode">
-        <value>$VAR[InfoLine_Units_episode_VideoCodec]$VAR[InfoLine_Units_episode_HDR]$VAR[InfoLine_Units_episode_VideoAspect]$VAR[InfoLine_Units_episode_Stereo]$VAR[InfoLine_Units_episode_Audio]$VAR[InfoLine_Units_episode_AudioCodec]$VAR[InfoLine_Units_episode_Stars]$VAR[InfoLine_Units_episode_Premiered]$VAR[InfoLine_Units_episode_Year]$VAR[InfoLine_Units_episode_MPAA]$VAR[InfoLine_Units_episode_Duration]$VAR[InfoLine_Units_episode_DurationMinutes]$VAR[InfoLine_Units_episode_DurationClock]</value>
+        <value>$VAR[InfoLine_Units_episode_VideoCodec]$VAR[InfoLine_Units_episode_HDR]$VAR[InfoLine_Units_episode_VideoAspect]$VAR[InfoLine_Units_episode_Stereo]$VAR[InfoLine_Units_episode_Audio]$VAR[InfoLine_Units_episode_AudioCodec]$VAR[InfoLine_Units_episode_Stars]$VAR[InfoLine_Units_episode_Premiered]$VAR[InfoLine_Units_episode_Year]$VAR[InfoLine_Units_episode_MPAA]$VAR[InfoLine_Units_episode_Duration]</value>
     </variable>
     <include name="InfoLine_Count_episode">
         <item>
@@ -1109,22 +1030,12 @@
         </item>
         <item>
             <label>1</label>
-            <visible>[!Skin.HasSetting(InfoLine.episode.DisableDuration) + !Skin.HasSetting(InfoLine.episode.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.episode.EnableDurationClock)]</visible>
+            <visible>!Skin.HasSetting(InfoLine.episode.DisableDuration)</visible>
             <onclick>noop</onclick>
         </item>
         <item>
             <label>2</label>
-            <visible>[!Skin.HasSetting(InfoLine.episode.DisableDuration) + !Skin.HasSetting(InfoLine.episode.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.episode.EnableDurationClock)]</visible>
-            <onclick>noop</onclick>
-        </item>
-        <item>
-            <label>1</label>
-            <visible>Skin.HasSetting(InfoLine.episode.EnableDurationMinutes)</visible>
-            <onclick>noop</onclick>
-        </item>
-        <item>
-            <label>1</label>
-            <visible>Skin.HasSetting(InfoLine.episode.EnableDurationClock)</visible>
+            <visible>!Skin.HasSetting(InfoLine.episode.DisableDuration) + [!Skin.String(InfoTags.DurationStyle)]</visible>
             <onclick>noop</onclick>
         </item>
     </include>
@@ -1302,52 +1213,32 @@
             <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=episode,reserved=MPAA,room=7,enable_item=Skin.Reset(InfoLine.episode.DisableMPAA))</onclick>
         </item>
         <item>
-            <label>$LOCALIZE[180] ($LOCALIZE[31074] $LOCALIZE[31073]) [••]</label>
+            <label>$LOCALIZE[180] [••]</label>
             <icon>special://skin/extras/icons/clock.png</icon>
             <property name="disabled">false</property>
-            <visible>[!Skin.HasSetting(InfoLine.episode.DisableDuration) + !Skin.HasSetting(InfoLine.episode.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.episode.EnableDurationClock)]</visible>
-            <onclick>Skin.Reset(InfoLine.episode.EnableDurationMinutes)</onclick>
-            <onclick>Skin.Reset(InfoLine.episode.EnableDurationClock)</onclick>
+            <visible>!Skin.HasSetting(InfoLine.episode.DisableDuration) + !Skin.String(InfoTags.DurationStyle)</visible>
             <onclick>Skin.SetBool(InfoLine.episode.DisableDuration)</onclick>
         </item>
         <item>
-            <label>$LOCALIZE[180] ($LOCALIZE[31074] $LOCALIZE[31073]) [••]</label>
+            <label>$LOCALIZE[180] [••]</label>
             <icon>special://skin/extras/icons/clock.png</icon>
             <property name="disabled">true</property>
-            <visible>![[!Skin.HasSetting(InfoLine.episode.DisableDuration) + !Skin.HasSetting(InfoLine.episode.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.episode.EnableDurationClock)]]</visible>
-            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=episode,reserved=Duration|DurationMinutes|DurationClock,room=7,enable_item=Skin.Reset(InfoLine.episode.EnableDurationMinutes)||Skin.Reset(InfoLine.episode.EnableDurationClock)||Skin.Reset(InfoLine.episode.DisableDuration))</onclick>
+            <visible>![!Skin.HasSetting(InfoLine.episode.DisableDuration)] + !Skin.String(InfoTags.DurationStyle)</visible>
+            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=episode,reserved=Duration,room=7,enable_item=Skin.Reset(InfoLine.episode.DisableDuration))</onclick>
         </item>
         <item>
-            <label>$LOCALIZE[180] ($LOCALIZE[31073]) [•]</label>
+            <label>$LOCALIZE[180] [•]</label>
             <icon>special://skin/extras/icons/clock.png</icon>
             <property name="disabled">false</property>
-            <visible>Skin.HasSetting(InfoLine.episode.EnableDurationMinutes)</visible>
+            <visible>!Skin.HasSetting(InfoLine.episode.DisableDuration) + Skin.String(InfoTags.DurationStyle)</visible>
             <onclick>Skin.SetBool(InfoLine.episode.DisableDuration)</onclick>
-            <onclick>Skin.Reset(InfoLine.episode.EnableDurationClock)</onclick>
-            <onclick>Skin.Reset(InfoLine.episode.EnableDurationMinutes)</onclick>
         </item>
         <item>
-            <label>$LOCALIZE[180] ($LOCALIZE[31073]) [•]</label>
+            <label>$LOCALIZE[180] [•]</label>
             <icon>special://skin/extras/icons/clock.png</icon>
             <property name="disabled">true</property>
-            <visible>![Skin.HasSetting(InfoLine.episode.EnableDurationMinutes)]</visible>
-            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=episode,reserved=DurationMinutes|Duration|DurationClock,room=8,enable_item=Skin.SetBool(InfoLine.episode.DisableDuration)||Skin.Reset(InfoLine.episode.EnableDurationClock)||Skin.SetBool(InfoLine.episode.EnableDurationMinutes))</onclick>
-        </item>
-        <item>
-            <label>$LOCALIZE[180] (hh:mm) [•]</label>
-            <icon>special://skin/extras/icons/clock.png</icon>
-            <property name="disabled">false</property>
-            <visible>Skin.HasSetting(InfoLine.episode.EnableDurationClock)</visible>
-            <onclick>Skin.SetBool(InfoLine.episode.DisableDuration)</onclick>
-            <onclick>Skin.Reset(InfoLine.episode.EnableDurationMinutes)</onclick>
-            <onclick>Skin.Reset(InfoLine.episode.EnableDurationClock)</onclick>
-        </item>
-        <item>
-            <label>$LOCALIZE[180] (hh:mm) [•]</label>
-            <icon>special://skin/extras/icons/clock.png</icon>
-            <property name="disabled">true</property>
-            <visible>![Skin.HasSetting(InfoLine.episode.EnableDurationClock)]</visible>
-            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=episode,reserved=DurationClock|Duration|DurationMinutes,room=8,enable_item=Skin.SetBool(InfoLine.episode.DisableDuration)||Skin.Reset(InfoLine.episode.EnableDurationMinutes)||Skin.SetBool(InfoLine.episode.EnableDurationClock))</onclick>
+            <visible>![!Skin.HasSetting(InfoLine.episode.DisableDuration)] + Skin.String(InfoTags.DurationStyle)</visible>
+            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=episode,reserved=Duration,room=8,enable_item=Skin.Reset(InfoLine.episode.DisableDuration))</onclick>
         </item>
     </include>
     <variable name="InfoLine_Units_pvr_VideoCodec">
@@ -1383,16 +1274,14 @@
         <value condition="!Skin.HasSetting(InfoLine.pvr.DisableMPAA) + Skin.String(InfoTags.Style)">MPAA=Skin.SetBool(InfoLine.pvr.DisableMPAA)||MPAA=Skin.SetBool(InfoLine.pvr.DisableMPAA)||</value>
     </variable>
     <variable name="InfoLine_Units_pvr_Duration">
-        <value condition="[!Skin.HasSetting(InfoLine.pvr.DisableDuration) + !Skin.HasSetting(InfoLine.pvr.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.pvr.EnableDurationClock)]">Duration=Skin.SetBool(InfoLine.pvr.DisableDuration)||Duration=Skin.SetBool(InfoLine.pvr.DisableDuration)||</value>
+        <value condition="!Skin.HasSetting(InfoLine.pvr.DisableDuration) + !Skin.String(InfoTags.DurationStyle)">Duration=Skin.SetBool(InfoLine.pvr.DisableDuration)||Duration=Skin.SetBool(InfoLine.pvr.DisableDuration)||</value>
+        <value condition="!Skin.HasSetting(InfoLine.pvr.DisableDuration) + Skin.String(InfoTags.DurationStyle)">Duration=Skin.SetBool(InfoLine.pvr.DisableDuration)||</value>
     </variable>
-    <variable name="InfoLine_Units_pvr_DurationMinutes">
-        <value condition="Skin.HasSetting(InfoLine.pvr.EnableDurationMinutes)">DurationMinutes=Skin.Reset(InfoLine.pvr.EnableDurationMinutes)||</value>
-    </variable>
-    <variable name="InfoLine_Units_pvr_DurationClock">
-        <value condition="Skin.HasSetting(InfoLine.pvr.EnableDurationClock)">DurationClock=Skin.Reset(InfoLine.pvr.EnableDurationClock)||</value>
+    <variable name="InfoLine_Units_pvr_MediaProviders">
+        <value condition="Skin.HasSetting(InfoLine.pvr.EnableMediaProviders)">MediaProviders=Skin.Reset(InfoLine.pvr.EnableMediaProviders)||MediaProviders=Skin.Reset(InfoLine.pvr.EnableMediaProviders)||MediaProviders=Skin.Reset(InfoLine.pvr.EnableMediaProviders)||</value>
     </variable>
     <variable name="InfoLine_Units_pvr">
-        <value>$VAR[InfoLine_Units_pvr_VideoCodec]$VAR[InfoLine_Units_pvr_HDR]$VAR[InfoLine_Units_pvr_VideoAspect]$VAR[InfoLine_Units_pvr_Stereo]$VAR[InfoLine_Units_pvr_Audio]$VAR[InfoLine_Units_pvr_AudioCodec]$VAR[InfoLine_Units_pvr_Stars]$VAR[InfoLine_Units_pvr_Premiered]$VAR[InfoLine_Units_pvr_Year]$VAR[InfoLine_Units_pvr_MPAA]$VAR[InfoLine_Units_pvr_Duration]$VAR[InfoLine_Units_pvr_DurationMinutes]$VAR[InfoLine_Units_pvr_DurationClock]</value>
+        <value>$VAR[InfoLine_Units_pvr_VideoCodec]$VAR[InfoLine_Units_pvr_HDR]$VAR[InfoLine_Units_pvr_VideoAspect]$VAR[InfoLine_Units_pvr_Stereo]$VAR[InfoLine_Units_pvr_Audio]$VAR[InfoLine_Units_pvr_AudioCodec]$VAR[InfoLine_Units_pvr_Stars]$VAR[InfoLine_Units_pvr_Premiered]$VAR[InfoLine_Units_pvr_Year]$VAR[InfoLine_Units_pvr_MPAA]$VAR[InfoLine_Units_pvr_Duration]$VAR[InfoLine_Units_pvr_MediaProviders]</value>
     </variable>
     <include name="InfoLine_Count_pvr">
         <item>
@@ -1471,22 +1360,27 @@
         </item>
         <item>
             <label>1</label>
-            <visible>[!Skin.HasSetting(InfoLine.pvr.DisableDuration) + !Skin.HasSetting(InfoLine.pvr.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.pvr.EnableDurationClock)]</visible>
+            <visible>!Skin.HasSetting(InfoLine.pvr.DisableDuration)</visible>
             <onclick>noop</onclick>
         </item>
         <item>
             <label>2</label>
-            <visible>[!Skin.HasSetting(InfoLine.pvr.DisableDuration) + !Skin.HasSetting(InfoLine.pvr.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.pvr.EnableDurationClock)]</visible>
+            <visible>!Skin.HasSetting(InfoLine.pvr.DisableDuration) + [!Skin.String(InfoTags.DurationStyle)]</visible>
             <onclick>noop</onclick>
         </item>
         <item>
             <label>1</label>
-            <visible>Skin.HasSetting(InfoLine.pvr.EnableDurationMinutes)</visible>
+            <visible>Skin.HasSetting(InfoLine.pvr.EnableMediaProviders)</visible>
             <onclick>noop</onclick>
         </item>
         <item>
-            <label>1</label>
-            <visible>Skin.HasSetting(InfoLine.pvr.EnableDurationClock)</visible>
+            <label>2</label>
+            <visible>Skin.HasSetting(InfoLine.pvr.EnableMediaProviders)</visible>
+            <onclick>noop</onclick>
+        </item>
+        <item>
+            <label>3</label>
+            <visible>Skin.HasSetting(InfoLine.pvr.EnableMediaProviders)</visible>
             <onclick>noop</onclick>
         </item>
     </include>
@@ -1664,52 +1558,46 @@
             <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=pvr,reserved=MPAA,room=7,enable_item=Skin.Reset(InfoLine.pvr.DisableMPAA))</onclick>
         </item>
         <item>
-            <label>$LOCALIZE[180] ($LOCALIZE[31074] $LOCALIZE[31073]) [••]</label>
+            <label>$LOCALIZE[180] [••]</label>
             <icon>special://skin/extras/icons/clock.png</icon>
             <property name="disabled">false</property>
-            <visible>[!Skin.HasSetting(InfoLine.pvr.DisableDuration) + !Skin.HasSetting(InfoLine.pvr.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.pvr.EnableDurationClock)]</visible>
-            <onclick>Skin.Reset(InfoLine.pvr.EnableDurationMinutes)</onclick>
-            <onclick>Skin.Reset(InfoLine.pvr.EnableDurationClock)</onclick>
+            <visible>!Skin.HasSetting(InfoLine.pvr.DisableDuration) + !Skin.String(InfoTags.DurationStyle)</visible>
             <onclick>Skin.SetBool(InfoLine.pvr.DisableDuration)</onclick>
         </item>
         <item>
-            <label>$LOCALIZE[180] ($LOCALIZE[31074] $LOCALIZE[31073]) [••]</label>
+            <label>$LOCALIZE[180] [••]</label>
             <icon>special://skin/extras/icons/clock.png</icon>
             <property name="disabled">true</property>
-            <visible>![[!Skin.HasSetting(InfoLine.pvr.DisableDuration) + !Skin.HasSetting(InfoLine.pvr.EnableDurationMinutes) + !Skin.HasSetting(InfoLine.pvr.EnableDurationClock)]]</visible>
-            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=pvr,reserved=Duration|DurationMinutes|DurationClock,room=7,enable_item=Skin.Reset(InfoLine.pvr.EnableDurationMinutes)||Skin.Reset(InfoLine.pvr.EnableDurationClock)||Skin.Reset(InfoLine.pvr.DisableDuration))</onclick>
+            <visible>![!Skin.HasSetting(InfoLine.pvr.DisableDuration)] + !Skin.String(InfoTags.DurationStyle)</visible>
+            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=pvr,reserved=Duration,room=7,enable_item=Skin.Reset(InfoLine.pvr.DisableDuration))</onclick>
         </item>
         <item>
-            <label>$LOCALIZE[180] ($LOCALIZE[31073]) [•]</label>
+            <label>$LOCALIZE[180] [•]</label>
             <icon>special://skin/extras/icons/clock.png</icon>
             <property name="disabled">false</property>
-            <visible>Skin.HasSetting(InfoLine.pvr.EnableDurationMinutes)</visible>
+            <visible>!Skin.HasSetting(InfoLine.pvr.DisableDuration) + Skin.String(InfoTags.DurationStyle)</visible>
             <onclick>Skin.SetBool(InfoLine.pvr.DisableDuration)</onclick>
-            <onclick>Skin.Reset(InfoLine.pvr.EnableDurationClock)</onclick>
-            <onclick>Skin.Reset(InfoLine.pvr.EnableDurationMinutes)</onclick>
         </item>
         <item>
-            <label>$LOCALIZE[180] ($LOCALIZE[31073]) [•]</label>
+            <label>$LOCALIZE[180] [•]</label>
             <icon>special://skin/extras/icons/clock.png</icon>
             <property name="disabled">true</property>
-            <visible>![Skin.HasSetting(InfoLine.pvr.EnableDurationMinutes)]</visible>
-            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=pvr,reserved=DurationMinutes|Duration|DurationClock,room=8,enable_item=Skin.SetBool(InfoLine.pvr.DisableDuration)||Skin.Reset(InfoLine.pvr.EnableDurationClock)||Skin.SetBool(InfoLine.pvr.EnableDurationMinutes))</onclick>
+            <visible>![!Skin.HasSetting(InfoLine.pvr.DisableDuration)] + Skin.String(InfoTags.DurationStyle)</visible>
+            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=pvr,reserved=Duration,room=8,enable_item=Skin.Reset(InfoLine.pvr.DisableDuration))</onclick>
         </item>
         <item>
-            <label>$LOCALIZE[180] (hh:mm) [•]</label>
-            <icon>special://skin/extras/icons/clock.png</icon>
+            <label>$LOCALIZE[19334] [•••]</label>
+            <icon>special://skin/extras/icons/tower-broadcast.png</icon>
             <property name="disabled">false</property>
-            <visible>Skin.HasSetting(InfoLine.pvr.EnableDurationClock)</visible>
-            <onclick>Skin.SetBool(InfoLine.pvr.DisableDuration)</onclick>
-            <onclick>Skin.Reset(InfoLine.pvr.EnableDurationMinutes)</onclick>
-            <onclick>Skin.Reset(InfoLine.pvr.EnableDurationClock)</onclick>
+            <visible>Skin.HasSetting(InfoLine.pvr.EnableMediaProviders)</visible>
+            <onclick>Skin.Reset(InfoLine.pvr.EnableMediaProviders)</onclick>
         </item>
         <item>
-            <label>$LOCALIZE[180] (hh:mm) [•]</label>
-            <icon>special://skin/extras/icons/clock.png</icon>
+            <label>$LOCALIZE[19334] [•••]</label>
+            <icon>special://skin/extras/icons/tower-broadcast.png</icon>
             <property name="disabled">true</property>
-            <visible>![Skin.HasSetting(InfoLine.pvr.EnableDurationClock)]</visible>
-            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=pvr,reserved=DurationClock|Duration|DurationMinutes,room=8,enable_item=Skin.SetBool(InfoLine.pvr.DisableDuration)||Skin.Reset(InfoLine.pvr.EnableDurationMinutes)||Skin.SetBool(InfoLine.pvr.EnableDurationClock))</onclick>
+            <visible>![Skin.HasSetting(InfoLine.pvr.EnableMediaProviders)]</visible>
+            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=pvr,reserved=MediaProviders,room=6,enable_item=Skin.SetBool(InfoLine.pvr.EnableMediaProviders))</onclick>
         </item>
     </include>
     <variable name="InfoLine_Units_Global_VideoCodec">
@@ -1745,15 +1633,11 @@
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),movie)">Skin.Reset(InfoLine.movie.EnableYear)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),movie)">Skin.Reset(InfoLine.movie.DisableMPAA)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),movie)">Skin.Reset(InfoLine.movie.DisableDuration)</onclick>
-        <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),movie)">Skin.Reset(InfoLine.movie.EnableDurationMinutes)</onclick>
-        <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),movie)">Skin.Reset(InfoLine.movie.EnableDurationClock)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),tvshow)">Skin.Reset(InfoLine.tvshow.DisableStars)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),tvshow)">Skin.Reset(InfoLine.tvshow.DisablePremiered)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),tvshow)">Skin.Reset(InfoLine.tvshow.EnableYear)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),tvshow)">Skin.Reset(InfoLine.tvshow.DisableMPAA)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),tvshow)">Skin.Reset(InfoLine.tvshow.DisableDuration)</onclick>
-        <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),tvshow)">Skin.Reset(InfoLine.tvshow.EnableDurationMinutes)</onclick>
-        <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),tvshow)">Skin.Reset(InfoLine.tvshow.EnableDurationClock)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),season)">Skin.Reset(InfoLine.season.DisableStars)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),season)">Skin.Reset(InfoLine.season.DisablePremiered)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),season)">Skin.Reset(InfoLine.season.EnableYear)</onclick>
@@ -1773,8 +1657,6 @@
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),episode)">Skin.Reset(InfoLine.episode.EnableYear)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),episode)">Skin.Reset(InfoLine.episode.DisableMPAA)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),episode)">Skin.Reset(InfoLine.episode.DisableDuration)</onclick>
-        <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),episode)">Skin.Reset(InfoLine.episode.EnableDurationMinutes)</onclick>
-        <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),episode)">Skin.Reset(InfoLine.episode.EnableDurationClock)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),pvr)">Skin.Reset(InfoTags.EnableVideoCodec)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),pvr)">Skin.Reset(InfoTags.EnableHDR)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),pvr)">Skin.Reset(InfoTags.EnableVideoAspect)</onclick>
@@ -1786,8 +1668,7 @@
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),pvr)">Skin.Reset(InfoLine.pvr.EnableYear)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),pvr)">Skin.Reset(InfoLine.pvr.DisableMPAA)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),pvr)">Skin.Reset(InfoLine.pvr.DisableDuration)</onclick>
-        <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),pvr)">Skin.Reset(InfoLine.pvr.EnableDurationMinutes)</onclick>
-        <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),pvr)">Skin.Reset(InfoLine.pvr.EnableDurationClock)</onclick>
+        <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),pvr)">Skin.Reset(InfoLine.pvr.EnableMediaProviders)</onclick>
     </include>
     <include name="InfoLine_SelectType">
         <include content="InfoLine_Editor" condition="String.IsEqual(Window(Home).Property(InfoLine.Type),movie)">
