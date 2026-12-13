@@ -2449,210 +2449,54 @@ msgctxt "#31841"
 msgid "Memory usage"
 msgstr "Arbeitsspeicher"
 
-msgctxt "#31938"
-msgid "Metadata"
-msgstr "Metadaten"
-
-msgctxt "#31939"
-msgid "HDR Static Metadata"
-msgstr "Statische HDR-Metadaten"
-
-msgctxt "#31940"
-msgid "cd/m²"
-msgstr "cd/m²"
-
-msgctxt "#31941"
-msgid "RPU MDL"
-msgstr "RPU MDL"
-
-msgctxt "#31942"
-msgid "RPU MaxCLL/FALL"
-msgstr "RPU MaxCLL/FALL"
-
-msgctxt "#31943"
-msgid "FLL MIN / MAX / Ø"
-msgstr "FLL MIN / MAX / Ø"
-
-msgctxt "#31944"
-msgid "PQ  MIN / MAX / Ø"
-msgstr "PQ  MIN / MAX / Ø"
-
-msgctxt "#31948"
-msgid "VS10 status"
-msgstr "VS10-Status"
-
-msgctxt "#31951"
-msgid "Input"
-msgstr "Eingang"
-
-msgctxt "#31952"
-msgid "Audio language"
-msgstr "Audiosprache"
-
-msgctxt "#31953"
-msgid "Subtitle language"
-msgstr "Untertitelsprache"
-
-msgctxt "#31954"
-msgid "Video"
-msgstr "Video"
-
-msgctxt "#31955"
-msgid "Output"
-msgstr "Ausgang"
-
-msgctxt "#31956"
-msgid "Audio"
-msgstr "Ton"
-
-msgctxt "#31957"
-msgid "Top left"
-msgstr "Oben links"
-
-msgctxt "#31958"
-msgid "Top center"
-msgstr "Oben mittig"
-
-msgctxt "#31959"
-msgid "Top right"
-msgstr "Oben rechts"
-
-msgctxt "#31960"
-msgid "Codec logos (OSD)"
-msgstr "Codec-Logos (OSD)"
-
-msgctxt "#31961"
-msgid "Codec logos (PlayerProcessInfo)"
-msgstr "Codec-Logos (PlayerProcessInfo)"
-
-msgctxt "#31962"
-msgid "Codec logos (Start)"
-msgstr "Codec-Logos (Start)"
-
-msgctxt "#31963"
-msgid "Position of codec logos"
-msgstr "Position der Codec-Logos"
-
-msgctxt "#31964"
-msgid "Original"
-msgstr "Original"
-
-msgctxt "#31965"
-msgid "VS10"
-msgstr "VS10"
-
-msgctxt "#31966"
-msgid "Audio codec"
-msgstr "Audiocodec"
-
-msgctxt "#31967"
+msgctxt "#31548"
 msgid "L5 Active Offsets"
 msgstr "L5 Aktive Offsets"
 
-msgctxt "#31968"
-msgid "Version"
-msgstr "Version"
-
-msgctxt "#31969"
-msgid "Bit depth"
-msgstr "Bittiefe"
-
-msgctxt "#31970"
-msgid "EOTF & Gamut"
-msgstr "EOTF & Gamut"
-
-msgctxt "#31971"
-msgid "- Duration"
-msgstr "- Dauer"
-
-msgctxt "#31972"
+msgctxt "#31549"
 msgid "- Show path"
 msgstr "- Pfad anzeigen"
 
-msgctxt "#31973"
+msgctxt "#31550"
 msgid "Artwork Style"
 msgstr "Artwork-Stil"
 
-msgctxt "#31974"
-msgid "PlayerProcessInfo type"
-msgstr "PlayerProcessInfo-Typ"
-
-msgctxt "#31975"
-msgid "second"
-msgstr "Sekunde"
-
-msgctxt "#31976"
-msgid "- Show file name"
-msgstr "- Dateiname anzeigen"
-
-msgctxt "#31977"
-msgid "Modern"
-msgstr "Modern"
-
-msgctxt "#31978"
-msgid "Classic"
-msgstr "Klassisch"
-
-msgctxt "#31979"
-msgid "Original"
-msgstr "Original"
-
-msgctxt "#31980"
+msgctxt "#31551"
 msgid "VHS Art"
 msgstr "VHS-Art"
 
-msgctxt "#31981"
+msgctxt "#31552"
 msgid "Show file name in the version selection"
 msgstr "Dateiname in der Versionsauswahl anzeigen"
 
-msgctxt "#31982"
+msgctxt "#31553"
 msgid "Customise video osd"
 msgstr "Video-OSD anpassen"
 
-msgctxt "#31983"
+msgctxt "#31587"
 msgid "Customise video info"
 msgstr "Videoinformation anpassen"
 
-msgctxt "#31984"
-msgid "Show two-row information bar"
-msgstr "Zweizeilige Informationsleiste anzeigen"
-
-msgctxt "#31985"
+msgctxt "#31588"
 msgid "Disc Art"
 msgstr "Disk-Art"
 
-msgctxt "#31986"
+msgctxt "#31589"
 msgid "Rotating disc"
 msgstr "Drehende Disk"
 
-msgctxt "#31987"
-msgid "Decoding"
-msgstr "Dekodierung"
-
-msgctxt "#31988"
-msgid "System"
-msgstr "System"
-
-msgctxt "#31989"
-msgid "Info line"
-msgstr "Infozeile"
-
-msgctxt "#31990"
+msgctxt "#31590"
 msgid "failed"
 msgstr "gescheitert"
 
-msgctxt "#31991"
+msgctxt "#31591"
 msgid "detected"
 msgstr "ermittelt"
 
-msgctxt "#31992"
+msgctxt "#31592"
 msgid "skipped"
 msgstr "übersprungen"
 
-msgctxt "#31993"
+msgctxt "#31593"
 msgid "running"
 msgstr "ermitteln"
-
-msgctxt "#31994"
-msgid "Show audio channel-layout artwork"
-msgstr "Audio-Kanallayout-Grafik anzeigen"

@@ -95,8 +95,6 @@
     <include file="Includes_Addons.xml" />
     <include file="Includes_Paths.xml" />
     <include file="Includes_SeasonalThemes.xml" />
-    <include file="Includes_p3i.xml" />
-    <include file="Includes_p3i_InfoLine.xml" />
 
     <include file="Includes_Views.xml" />
     <include file="Includes_Views_List.xml" />

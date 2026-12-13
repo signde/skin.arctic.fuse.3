@@ -308,7 +308,7 @@
                                         <onclick>ActivateWindow(1116)</onclick>
                                     </item>
                                     <item>
-                                        <label>$LOCALIZE[31982]</label>
+                                        <label>$LOCALIZE[31553]</label>
                                         <label2>skin.arctic.fuse.3</label2>
                                         <icon>special://skin/extras/icons/gauge.png</icon>
                                         <onclick>SetProperty(CustomDialogSettingsItems,DialogCustom_VideoOSD_Items,Home)</onclick>
@@ -316,7 +316,7 @@
                                         <onclick>ActivateWindow(1118)</onclick>
                                     </item>
                                     <item>
-                                        <label>$LOCALIZE[31983]</label>
+                                        <label>$LOCALIZE[31587]</label>
                                         <label2>skin.arctic.fuse.3</label2>
                                         <icon>special://skin/extras/icons/circle-info.png</icon>
                                         <onclick>SetProperty(CustomDialogSettingsItems,DialogCustom_VideoInfo_Items,Home)</onclick>
@@ -327,15 +327,7 @@
                                         <label>$LOCALIZE[31538]</label>
                                         <label2>skin.arctic.fuse.3</label2>
                                         <icon>special://skin/extras/icons/table.png</icon>
-                                        <onclick>runscript(script.skinvariables,action=buildviews,configure)</onclick>
-                                    </item>
-                                    <item>
-                                        <label>$LOCALIZE[31234]</label>
-                                        <label2>skin.arctic.fuse.3</label2>
-                                        <icon>special://skin/extras/icons/cube.png</icon>
-                                        <onclick>SetProperty(CustomDialogSettingsItems,DialogCustom_Settings_Items_Indicators,Home)</onclick>
-                                        <onclick>SetProperty(CustomDialogSettingsTitle,$LOCALIZE[31234],Home)</onclick>
-                                        <onclick>ActivateWindow(1118)</onclick>
+                                        <onclick>runscript(script.skinvariables,action=buildviews,selector=window,groups=list,configure)</onclick>
                                     </item>
                                 </content>
                             </include>
