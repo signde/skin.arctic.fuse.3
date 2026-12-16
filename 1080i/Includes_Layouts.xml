@@ -1476,21 +1476,25 @@
         <param name="selected">false</param>
         <param name="misc">0</param>
         <definition>
-            <include content="Object_Control" condition="$PARAM[selected]">
-                <param name="control">image</param>
-                <include>Texture_Menu_Highlight_H</include>
-            </include>
-            <control type="label">
-                <include condition="$PARAM[selected]">Color_SelectedText</include>
-                <left>30</left>
-                <right>30</right>
-                <textcolor>main_fg_70</textcolor>
-                <selectedcolor>main_fg_70</selectedcolor>
-                <label>$INFO[ListItem.Label]</label>
-                <include content="Object_Align" condition="$PARAM[detailed]">
-                    <param name="align">left</param>
+            <control type="group">
+                <bottom>$PARAM[misc]</bottom>
+                <include content="Object_Control" condition="$PARAM[selected]">
+                    <param name="control">image</param>
+                    <include>Texture_Menu_Highlight_H</include>
                 </include>
-                <align>center</align>
+                <control type="label">
+                    <include condition="$PARAM[selected]">Color_SelectedText</include>
+                    <left>30</left>
+                    <right>30</right>
+                    <textcolor>main_fg_70</textcolor>
+                    <selectedcolor>main_fg_70</selectedcolor>
+                    <label>$INFO[ListItem.Label]</label>
+                    <include content="Object_Align" condition="$PARAM[detailed]">
+                        <param name="align">left</param>
+                    </include>
+                    <align>center</align>
+
+                </control>
             </control>
         </definition>
     </include>
@@ -2744,6 +2748,7 @@
                 </include>
                 <include content="Layout_Panel_Labels" condition="![$PARAM[variation]] + $PARAM[panel]">
                     <param name="main_artwork">Art(poster)</param>
+                    <param name="selected">$PARAM[selected]</param>
                     <param name="item_h">$PARAM[item_h]</param>
                     <param name="affix">$PARAM[affix]</param>
                     <param name="textcolor">$PARAM[textcolor]</param>
@@ -2963,6 +2968,8 @@
     <include name="Layout_Panel_Labels">
         <param name="main_artwork">Art(poster)</param>
         <param name="include_generic">true</param>
+        <!-- Focused items sit on the highlight backing, so the labels take the selected text colour -->
+        <param name="selected">false</param>
         <definition>
             <control type="group">
                 <include content="Object_Visible" condition="$PARAM[include_generic] + $EXP[Exp_Generic_HasLabel]">
@@ -2970,6 +2977,7 @@
                 </include>
                 <include content="Layout_Labels">
                     <param name="panel">true</param>
+                    <param name="selected">$PARAM[selected]</param>
                     <param name="left">20</param>
                     <param name="right">20</param>
                     <param name="aligny">center</param>
@@ -3187,6 +3195,7 @@
 
                 <include content="Layout_Panel_Labels" condition="![$PARAM[detailed]] + $PARAM[panel]">
                     <param name="main_artwork">Art(fanart)</param>
+                    <param name="selected">$PARAM[selected]</param>
                     <param name="include_generic">$PARAM[include_generic]</param>
                     <param name="item_h">$PARAM[item_h]</param>
                     <param name="affix">$PARAM[affix]</param>

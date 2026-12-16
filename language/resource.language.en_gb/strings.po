@@ -1,6 +1,6 @@
 # Kodi Media Center language file
 # Addon Name: Arctic Fuse 3
-# Addon Name: skin.arctic.fuse.3
+# Addon Name: skin.arctic.fuse.3.signde
 # Addon Provider: jurialmunkey
 msgid ""
 msgstr ""
@@ -3487,10 +3487,6 @@ msgctxt "#31880"
 msgid "Adjust"
 msgstr ""
 
-msgctxt "#31881"
-msgid "Select whether the item details are shown as flags with text, as pills with text, or as pills."
-msgstr ""
-
 msgctxt "#31882"
 msgid "Pill"
 msgstr ""
@@ -3994,14 +3990,44 @@ msgctxt "#31993"
 msgid "Extend the backing panel of landscape and square views and widgets to the full height of the item, with the labels on the panel below the artwork."
 msgstr ""
 
+#: /1080i/Includes_StartUp.xml
+msgctxt "#31994"
+msgid "Login"
+msgstr ""
+
+#: /1080i/Includes_DialogInfo.xml
+msgctxt "#31995"
+msgid "Sync"
+msgstr ""
+
+#: /shortcuts/skinvariables-skinsettings.json
+msgctxt "#31996"
+msgid "Subline"
+msgstr ""
+
+#: /shortcuts/skinvariables-skinsettings.json
 msgctxt "#31997"
+msgid "Select the detail shown below the title in detailed text labels for movies: director or genre."
+msgstr ""
+
+#: /shortcuts/skinvariables-skinsettings.json
+msgctxt "#31998"
+msgid "Select the detail shown below the title in detailed text labels for TV shows: episodes or genre."
+msgstr ""
+
+#: /shortcuts/skinvariables-skinsettings.json
+msgctxt "#31999"
+msgid "Select the detail shown below the title in detailed text labels for seasons: episodes or genre."
+msgstr ""
+
+msgctxt "#31919"
 msgid "Use signde media icons"
 msgstr ""
 
-msgctxt "#31998"
+msgctxt "#31920"
 msgid "Move codec icons from above the plot to the library footer. Use signde icons for the Flag style in the playback Infoline and its preview."
 msgstr ""
 
-msgctxt "#31999"
+msgctxt "#31921"
 msgid "Monochrome icons"
 msgstr ""
