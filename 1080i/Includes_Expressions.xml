@@ -130,6 +130,7 @@
     <expression name="Exp_Hubs_SlideInfo">[!String.IsEmpty(Window(Home).Property(HomeSwitcher.IsVisible)) + !Skin.HasSetting(HomeSwitcher.Vertical)]</expression>
 
     <!-- SkinVariables multisearch window, which the script loads from the window file it generates -->
+    <expression name="Exp_MultiSearch_Header_IsHidden">[Skin.HasSetting(HomeSwitcher.DisableHeader) | Skin.HasSetting(HomeSwitcher.Vertical)]</expression>
     <expression name="Exp_Hubs_Window_IsMultiSearch">Window.IsVisible(script-skinvariables-multisearch-generated.xml)</expression>
     <!-- The multisearch results list shows the info panel in place of the search bar. The combined source list keeps the search bar -->
     <expression name="Exp_MultiSearch_Searchbar_IsVisible">!ControlGroup(49).HasFocus() | Control.HasFocus(200)</expression>
@@ -166,7 +167,15 @@
     <expression name="Exp_ButtonMenu_MediaControls">[Player.HasMedia | $EXP[Exp_ButtonMenu_QueuedMusic] | $EXP[Exp_ButtonMenu_QueuedVideo]]</expression>
     <expression name="Exp_ButtonMenu_StopLiveTV">[Window.IsVisible(1170) + VideoPlayer.Content(livetv)]</expression>
 
+    <!-- Login screen (1195) users: the focused user and the startup auto login -->
+    <expression name="Exp_SkinUser_IsUserItem">[!String.IsEmpty(Container(52).ListItem.Property(slug))]</expression>
+    <expression name="Exp_SkinUser_IsDefault">[String.IsEqual(Container(52).ListItem.Property(slug),default)]</expression>
+    <expression name="Exp_SkinUser_IsAutoLogin">[String.IsEqual(Skin.String(SkinUserLogin.AutoLogin),Container(52).ListItem.Property(slug))]</expression>
+    <expression name="Exp_SkinUser_HasAutoLogin">[!Skin.HasSetting(SkinUserLogin.StartupLoginScreen)]</expression>
+    <expression name="Exp_SkinUser_AutoLoginPending">[!Skin.HasSetting(SkinUserLogin.Disabled) + !Skin.HasSetting(SkinUserLogin.StartupLoginScreen) + !String.IsEmpty(Skin.String(SkinUserLogin.AutoLogin)) + !String.IsEqual(Skin.String(SkinUserLogin.AutoLogin),Skin.String(SkinVariables.SkinUser)) + ![String.IsEqual(Skin.String(SkinUserLogin.AutoLogin),default) + [String.IsEmpty(Skin.String(SkinVariables.SkinUser)) | Skin.HasSetting(SkinVariables.SkinUsers.DisableDefaultUser)]]]</expression>
+
     <expression name="Exp_InfoDialogs_WidgetsGroup_HasFocus">[ControlGroup(5000).HasFocus()]</expression>
+    <expression name="Exp_InfoDialogs_ArtworkStacks">[![String.IsEqual(Skin.AspectRatio,16:10) | String.IsEqual(Skin.AspectRatio,3:2) | String.IsEqual(Skin.AspectRatio,4:3)]]</expression>
     <expression name="Exp_InfoDialogs_UsePersonArtwork">[String.IsEqual(ListItem.Property(tmdb_type),person) + !Skin.HasSetting(VideoInfo.Widgets.DisableOnlineGallery) + $EXP[Exp_TMDbHelper_IsData]]</expression>
     <expression name="Exp_InfoDialogs_CastCrew_IsCast">[String.IsEqual(Container(5029).ListItem.Property(crew_type),Cast)]</expression>
     <expression name="Exp_InfoDialogs_UseOnlineCast">[!Skin.HasSetting(Info.UseLocalCast) + $EXP[Exp_TMDbHelper_IsData]]</expression>
@@ -250,7 +259,10 @@
 
     <expression name="Exp_ListItem_HasMediaListColumns">[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,set) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(ListItem.DBType,artist) | String.IsEqual(ListItem.DBType,album) | String.IsEqual(ListItem.DBType,video) | String.IsEqual(ListItem.DBType,episode) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,song) | String.IsEqual(ListItem.DBType,musicvideo)]</expression>
 
-    <expression name="Exp_ListItem_HasMediaListDetails">[$EXP[Exp_ListItem_HasDetails] | [String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.TvShowTitle)] | [[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode)] + !String.IsEmpty(ListItem.Director)] | [[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + [!String.IsEmpty(ListItem.Property(totalepisodes)) | !String.IsEmpty(ListItem.Episode)]] | !String.IsEmpty(ListItem.Property(Artist_Genre)) | !String.IsEmpty(ListItem.Property(Artist_YearsActive))]</expression>
+    <!-- Subline set to show the genre for this item type in skin settings -->
+    <expression name="Exp_ListItem_HasSublineGenre">!String.IsEmpty(ListItem.Genre) + [[String.IsEqual(ListItem.DBType,movie) + Skin.String(Subline.Movie,Genre)] | [String.IsEqual(ListItem.DBType,tvshow) + Skin.String(Subline.TVShow,Genre)] | [String.IsEqual(ListItem.DBType,season) + Skin.String(Subline.Season,Genre)]]</expression>
+
+    <expression name="Exp_ListItem_HasMediaListDetails">[$EXP[Exp_ListItem_HasDetails] | $EXP[Exp_ListItem_HasSublineGenre] | [String.IsEqual(ListItem.DBType,episode) + !String.IsEmpty(ListItem.TvShowTitle)] | [[String.IsEqual(ListItem.DBType,movie) | String.IsEqual(ListItem.DBType,episode)] + !String.IsEmpty(ListItem.Director)] | [[String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(ListItem.DBType,season)] + [!String.IsEmpty(ListItem.Property(totalepisodes)) | !String.IsEmpty(ListItem.Episode)]] | !String.IsEmpty(ListItem.Property(Artist_Genre)) | !String.IsEmpty(ListItem.Property(Artist_YearsActive))]</expression>
 
     <expression name="Exp_IsGenre">[String.IsEqual(ListItem.DBType,genre) | String.IsEqual(ListItem.Property(dbtype),genre)]</expression>
 

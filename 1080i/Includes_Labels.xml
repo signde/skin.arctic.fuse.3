@@ -90,6 +90,21 @@
         <value>$LOCALIZE[19029]</value>
     </variable>
 
+    <variable name="Label_Setting_Subline_Movies">
+        <value condition="Skin.String(Subline.Movie,Genre)">$LOCALIZE[515]</value>
+        <value>$LOCALIZE[20339]</value>
+    </variable>
+
+    <variable name="Label_Setting_Subline_TVShow">
+        <value condition="Skin.String(Subline.TVShow,Genre)">$LOCALIZE[515]</value>
+        <value>$LOCALIZE[20360]</value>
+    </variable>
+
+    <variable name="Label_Setting_Subline_Season">
+        <value condition="Skin.String(Subline.Season,Genre)">$LOCALIZE[515]</value>
+        <value>$LOCALIZE[20360]</value>
+    </variable>
+
     <variable name="Label_Setting_InfoTags_Style">
         <value condition="Skin.String(InfoTags.Style,Pill)">$LOCALIZE[31882]</value>
         <value condition="Skin.String(InfoTags.Style,Text)">$LOCALIZE[31329]</value>
@@ -408,12 +423,12 @@
     </variable>
 
     <variable name="Label_Settings_InfoText">
-        <value condition="System.HasVisibleModalDialog | Control.HasFocus(60) | Control.HasFocus(20)">$INFO[System.BuildVersionCode,CoreELEC ]$INFO[System.AddonVersion(skin.arctic.fuse.3),• Arctic Fuse 3 • , (avdvplus/p3i)]</value>
+        <value condition="System.HasVisibleModalDialog | Control.HasFocus(60) | Control.HasFocus(20)">$INFO[System.BuildVersionCode,CoreELEC ]$INFO[System.AddonVersion(skin.arctic.fuse.3.signde),• Arctic Fuse 3 • , (avdvplus/p3i)]</value>
         <value condition="Window.IsVisible(SettingsCategory.xml) + [ControlGroup(3).HasFocus() | ControlGroup(5).HasFocus()]">$INFO[Control.GetLabel(6)]</value>
         <value condition="Window.IsVisible(Custom_1115_Window_Shortcuts.xml) + ControlGroup(3000).HasFocus()">$INFO[Window.Property(InfoText.Message)]</value>
         <value condition="Window.IsVisible(Custom_1115_Window_Shortcuts.xml)">$VAR[Label_Shortcuts_CategoryDescription]</value>
         <value condition="Window.IsVisible(addonbrowser) + Control.HasFocus(50)">$INFO[Container(50).ListItem.AddonName,, • ]$INFO[Container(50).ListItem.AddonVersion,v,]$INFO[Container(50).ListItem.AddonOrigin, • ,]</value>
-        <value>$INFO[System.BuildVersionCode,CoreELEC ]$INFO[System.AddonVersion(skin.arctic.fuse.3),• Arctic Fuse 3 • , (avdvplus/p3i)]</value>
+        <value>$INFO[System.BuildVersionCode,CoreELEC ]$INFO[System.AddonVersion(skin.arctic.fuse.3.signde),• Arctic Fuse 3 • , (avdvplus/p3i)]</value>
     </variable>
 
     <variable name="Label_Settings_SearchTag">
@@ -512,8 +527,15 @@
     </variable>
 
     <variable name="Label_ProfileName">
+        <value condition="String.IsEmpty(Skin.String(SkinVariables.SkinUser)) + !String.IsEmpty(Skin.String(SkinVariables.SkinUser.Name)) + !String.IsEmpty(Skin.String(SkinUserLogin.DefaultUser.Name))">$INFO[Skin.String(SkinUserLogin.DefaultUser.Name)]</value>
         <value condition="!String.IsEmpty(Skin.String(SkinVariables.SkinUser.Name))">$INFO[Skin.String(SkinVariables.SkinUser.Name)]</value>
         <value>$INFO[System.ProfileName]</value>
+    </variable>
+
+    <!-- Login screen (1195) user name: the default user shows its name override when one is set -->
+    <variable name="Label_SkinUser_Name">
+        <value condition="String.IsEqual(Container(52).ListItem.Property(slug),default) + !String.IsEmpty(Skin.String(SkinUserLogin.DefaultUser.Name))">$INFO[Skin.String(SkinUserLogin.DefaultUser.Name)]</value>
+        <value>$INFO[Container(52).ListItem.Label]</value>
     </variable>
 
     <variable name="Label_SortMethod">
@@ -950,7 +972,7 @@
     <variable name="Label_ButtonMenu_NowPlayingSubLabel">
         <value condition="!String.IsEmpty(MusicPlayer.Artist)">$INFO[MusicPlayer.Artist]</value>
         <value condition="!String.IsEmpty(VideoPlayer.TvShowTitle)">$INFO[VideoPlayer.TvShowTitle]</value>
-        <value condition="!String.IsEmpty(VideoPlayer.ChannelNumberLabel)">$INFO[VideoPlayer.ChannelNumberLabel,$LOCALIZE[19029] ,]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.ChannelName)">$INFO[VideoPlayer.ChannelName]</value>
         <value condition="!String.IsEmpty(VideoPlayer.Director)">$INFO[VideoPlayer.Director]</value>
         <value condition="!String.IsEmpty(VideoPlayer.Studio)">$INFO[VideoPlayer.Studio]</value>
         <value condition="!String.IsEmpty(VideoPlayer.Premiered)">$INFO[VideoPlayer.Premiered]</value>
@@ -960,7 +982,7 @@
     <variable name="Label_NowPlayingSubLabel">
         <value condition="!String.IsEmpty(MusicPlayer.Artist)">$INFO[MusicPlayer.Artist]</value>
         <value condition="!String.IsEmpty(VideoPlayer.TvShowTitle)">$INFO[VideoPlayer.TvShowTitle]</value>
-        <value condition="!String.IsEmpty(VideoPlayer.ChannelNumberLabel)">$INFO[VideoPlayer.ChannelNumberLabel,$LOCALIZE[19029] ,]</value>
+        <value condition="!String.IsEmpty(VideoPlayer.ChannelName)">$INFO[VideoPlayer.ChannelName]</value>
         <value condition="!String.IsEmpty(VideoPlayer.Director)">$INFO[VideoPlayer.Director]</value>
         <value condition="!String.IsEmpty(VideoPlayer.Studio)">$INFO[VideoPlayer.Studio]</value>
         <value condition="!String.IsEmpty(VideoPlayer.Premiered)">$INFO[VideoPlayer.Premiered]</value>

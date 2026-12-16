@@ -229,6 +229,7 @@
         <include condition="String.IsEqual(Window(Home).Property(CustomDialogSelectItems),DialogCustom_SearchStyles_Select)">DialogCustom_SearchStyles_Select</include>
         <include condition="String.IsEqual(Window(Home).Property(CustomDialogSelectItems),DialogCustom_FlixArtSize_Select)">DialogCustom_FlixArtSize_Select</include>
         <include condition="String.IsEqual(Window(Home).Property(CustomDialogSelectItems),DialogCustom_FlixArtVisibility_Select)">DialogCustom_FlixArtVisibility_Select</include>
+        <include condition="String.IsEqual(Window(Home).Property(CustomDialogSelectItems),DialogCustom_ChannelFilter_Select)">DialogCustom_ChannelFilter_Select</include>
     </include>
 
     <include name="DialogCustom_FlixArtSize_Select">
@@ -2026,7 +2027,7 @@
         <include content="DialogCustom_Buttons_Items_Template">
             <param name="id">8003</param>
             <param name="groupid">8103</param>
-            <param name="label">Trakt</param>
+            <param name="label">$LOCALIZE[31995]</param>
             <param name="type">Trakt</param>
             <param name="item">$PARAM[item]</param>
             <param name="content">$PARAM[content]</param>
@@ -2413,6 +2414,19 @@
             <description>Video rotation button</description>
             <label>$LOCALIZE[35227]</label>
             <onclick>ActivateWindow(GameVideoRotation)</onclick>
+        </include>
+        <include content="Settings_ButtonImage">
+            <param name="id">8008</param>
+            <param name="groupid">8108</param>
+            <param name="dialog">true</param>
+            <param name="icon">special://skin/extras/icons/display.png</param>
+            <param name="control">radiobutton</param>
+            <param name="label">$LOCALIZE[35255]</param>
+            <param name="getlabel">false</param>
+            <description>Bezel button</description>
+            <onclick>PlayerControl(Bezel)</onclick>
+            <selected>RetroPlayer.BezelEnabled</selected>
+            <visible>RetroPlayer.HasBezel</visible>
         </include>
         <include content="Settings_ButtonImage">
             <param name="id">8004</param>
