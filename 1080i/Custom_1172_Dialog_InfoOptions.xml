@@ -2,7 +2,22 @@
 <window type="dialog" id="1172">
     <defaultcontrol always="true">7000</defaultcontrol>
     <onload>SetProperty(TMDbHelper.ServicePause,True)</onload>
+    <onunload>ClearProperty(RefreshPath)</onunload>
     <controls>
         <include>DialogViewInfo</include>
+        <control type="label">
+            <visible>Control.HasFocus(7000) + String.IsEqual(Container(7000).ListItem.Property(IsRefresh),true) + !String.IsEmpty(Window.Property(RefreshPath))</visible>
+            <left>view_pad</left>
+            <right>view_pad</right>
+            <bottom>39</bottom>
+            <height>32</height>
+            <align>center</align>
+            <aligny>center</aligny>
+            <label>$INFO[Window.Property(RefreshPath)]</label>
+            <textcolor>main_fg_90</textcolor>
+            <shadowcolor>shadow_full</shadowcolor>
+            <font>font_tiny</font>
+            <scroll>true</scroll>
+        </control>
     </controls>
 </window>

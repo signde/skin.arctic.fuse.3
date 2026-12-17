@@ -3846,6 +3846,10 @@ msgctxt "#31551"
 msgid "VHS Art"
 msgstr "VHS-Art"
 
+msgctxt "#31886"
+msgid "Show full file path when highlighting Refresh"
+msgstr "Vollständigen Dateipfad bei Auswahl von „Aktualisieren“ anzeigen"
+
 msgctxt "#31552"
 msgid "Show file name in the version selection"
 msgstr "Dateiname in der Versionsauswahl anzeigen"

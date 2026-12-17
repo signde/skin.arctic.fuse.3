@@ -137,5 +137,19 @@
         </include>
 
 
+        <control type="label">
+            <visible>Skin.HasSetting(Path.DialogRefresh) + String.IsEqual(ListItem.DBType,movie) + [[Control.HasFocus(4002) + String.IsEqual(Container(4900).ListItemAbsolute(0).Property(IsRefresh),true)] | [Control.HasFocus(4003) + String.IsEqual(Container(4900).ListItemAbsolute(1).Property(IsRefresh),true)] | [Control.HasFocus(4004) + String.IsEqual(Container(4900).ListItemAbsolute(2).Property(IsRefresh),true)]]</visible>
+            <left>view_pad</left>
+            <right>view_pad</right>
+            <bottom>133</bottom>
+            <height>32</height>
+            <align>left</align>
+            <aligny>center</aligny>
+            <label>$INFO[ListItem.FileNameAndPath]</label>
+            <textcolor>main_fg_90</textcolor>
+            <shadowcolor>shadow_full</shadowcolor>
+            <font>font_tiny</font>
+            <scroll>true</scroll>
+        </control>
     </controls>
 </window>

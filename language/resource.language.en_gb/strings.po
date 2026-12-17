@@ -4060,6 +4060,10 @@ msgctxt "#31551"
 msgid "VHS Art"
 msgstr ""
 
+msgctxt "#31886"
+msgid "Show full file path when highlighting Refresh"
+msgstr ""
+
 msgctxt "#31552"
 msgid "Show file name in the version selection"
 msgstr ""

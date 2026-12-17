@@ -2385,6 +2385,14 @@
             <selected>Skin.HasSetting(Path.DialogSelect)</selected>
             <visible>Skin.HasSetting(Filename.DialogSelect)</visible>
         </include>
+        <include content="Settings_Button">
+            <param name="dialog">true</param>
+            <param name="id">8011</param>
+            <param name="control">radiobutton</param>
+            <label>$LOCALIZE[31886]</label>
+            <selected>Skin.HasSetting(Path.DialogRefresh)</selected>
+            <onclick>Skin.ToggleSetting(Path.DialogRefresh)</onclick>
+        </include>
     </include>
 
     <include name="DialogCustom_GameOptions_Items">

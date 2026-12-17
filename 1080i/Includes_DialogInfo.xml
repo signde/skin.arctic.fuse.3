@@ -1974,6 +1974,7 @@
     </include>
     <include name="DialogInfo_VideoButtons_Refresh">
         <item>
+            <property name="IsRefresh">true</property>
             <label>$LOCALIZE[184]</label>
             <icon>special://skin/extras/icons/arrows-rotate.png</icon>
             <onclick>Dialog.Close(1172,true)</onclick>
@@ -2223,6 +2224,7 @@
                         <label>$LOCALIZE[33063]</label>
                         <onfocus>ClearProperty(DialogInfo.ArtworkView)</onfocus>
                         <onclick>SetProperty(Dialog.1172.DBTYPE,$INFO[ListITem.DBTYpe],Home)</onclick>
+                        <onclick condition="Skin.HasSetting(Path.DialogRefresh) + String.IsEqual(ListItem.DBType,movie)">SetProperty(RefreshPath,$ESCINFO[ListItem.FileNameAndPath],1172)</onclick>
                         <onclick>ActivateWindow(1172)</onclick>
                     </include>
 
