@@ -7,7 +7,7 @@
     <expression name="Signde_SourceQuality_2">String.Contains(ListItem.FileNameAndPath,web-dl) | String.Contains(ListItem.FileNameAndPath,WEB-DL) | String.Contains(ListItem.FileNameAndPath,Web-DL) | String.Contains(ListItem.FileNameAndPath,webdl) | String.Contains(ListItem.FileNameAndPath,WEBDL) | String.Contains(ListItem.FileNameAndPath,WebDL) | String.Contains(ListItem.FileNameAndPath,webrip) | String.Contains(ListItem.FileNameAndPath,WEBRip) | String.Contains(ListItem.FileNameAndPath,WEBRIP) | String.Contains(ListItem.FileNameAndPath,web-rip) | String.Contains(ListItem.FileNameAndPath,WEB-RIP)</expression>
     <expression name="Signde_SourceQuality_3">String.Contains(ListItem.FileNameAndPath,hddvd) | String.Contains(ListItem.FileNameAndPath,HDDVD) | String.Contains(ListItem.FileNameAndPath,HD-DVD) | String.Contains(ListItem.FileNameAndPath,HD DVD)</expression>
     <expression name="Signde_SourceQuality_4">String.Contains(ListItem.FileNameAndPath,remux) | String.Contains(ListItem.FileNameAndPath,Remux) | String.Contains(ListItem.FileNameAndPath,REMUX) | String.Contains(ListItem.FileNameAndPath,blu-ray) | String.Contains(ListItem.FileNameAndPath,BluRay) | String.Contains(ListItem.FileNameAndPath,BLURAY) | String.Contains(ListItem.FileNameAndPath,bluray) | String.Contains(ListItem.FileNameAndPath,bdrip) | String.Contains(ListItem.FileNameAndPath,BDRip) | String.Contains(ListItem.FileNameAndPath,brrip) | String.Contains(ListItem.FileNameAndPath,BRRip) | String.Contains(ListItem.FileNameAndPath,bd25) | String.Contains(ListItem.FileNameAndPath,BD25) | String.Contains(ListItem.FileNameAndPath,bd50) | String.Contains(ListItem.FileNameAndPath,BD50) | String.Contains(ListItem.FileNameAndPath,bdmv) | String.Contains(ListItem.FileNameAndPath,BDMV)</expression>
-    <expression name="Signde_SourceQuality_5">String.Contains(ListItem.FileNameAndPath,dvd) | String.Contains(ListItem.FileNameAndPath,DVD) | String.Contains(ListItem.FileNameAndPath,.DVD.) | String.Contains(ListItem.FileNameAndPath, DVD ) | String.Contains(ListItem.FileNameAndPath,-DVD) | String.Contains(ListItem.FileNameAndPath,_DVD) | String.EndsWith(ListItem.FileNameAndPath,dvd) | String.EndsWith(ListItem.FileNameAndPath,DVD) | String.EndsWith(ListItem.FileNameAndPath,.ifo) | String.EndsWith(ListItem.FileNameAndPath,.IFO) | String.EndsWith(ListItem.FileNameAndPath,.iso) | String.EndsWith(ListItem.FileNameAndPath,.ISO) | String.Contains(ListItem.FileNameAndPath,dvdrip) | String.Contains(ListItem.FileNameAndPath,DVDRip) | String.Contains(ListItem.FileNameAndPath,DVDRIP)</expression>
+    <expression name="Signde_SourceQuality_5">String.Contains(ListItem.FileNameAndPath,dvd) | String.Contains(ListItem.FileNameAndPath,DVD) | String.Contains(ListItem.FileNameAndPath,.DVD.) | String.Contains(ListItem.FileNameAndPath, DVD ) | String.Contains(ListItem.FileNameAndPath,-DVD) | String.Contains(ListItem.FileNameAndPath,_DVD) | String.EndsWith(ListItem.FileNameAndPath,dvd) | String.EndsWith(ListItem.FileNameAndPath,DVD) | String.EndsWith(ListItem.FileNameAndPath,.ifo) | String.EndsWith(ListItem.FileNameAndPath,.IFO) | String.Contains(ListItem.FileNameAndPath,dvdrip) | String.Contains(ListItem.FileNameAndPath,DVDRip) | String.Contains(ListItem.FileNameAndPath,DVDRIP)</expression>
     <expression name="Signde_SourceQuality_6">String.Contains(ListItem.FileNameAndPath,sdtv) | String.Contains(ListItem.FileNameAndPath,SDTV) | String.Contains(ListItem.FileNameAndPath,sd-tv) | String.Contains(ListItem.FileNameAndPath,SD-TV) | String.Contains(ListItem.FileNameAndPath,pdtv) | String.Contains(ListItem.FileNameAndPath,PDTV)</expression>
     <expression name="Signde_SourceQuality_7">String.Contains(ListItem.FileNameAndPath,hdtv) | String.Contains(ListItem.FileNameAndPath,HDTV) | String.Contains(ListItem.FileNameAndPath,dsr) | String.Contains(ListItem.FileNameAndPath,DSR)</expression>
 
@@ -54,6 +54,11 @@
         <value condition="!String.IsEmpty(ListItem.VideoCodec)">$VAR[SigndeMediaFlagRoot]/source/$INFO[ListItem.VideoCodec].png</value>
     </variable>
 
+    <expression name="Signde_IsISO">String.IsEqual(ListItem.FileExtension,iso) | String.EndsWith(ListItem.FileNameAndPath,.iso) | String.Contains(ListItem.FileNameAndPath,.iso?)</expression>
+    <expression name="Signde_ISOUHD">$EXP[Signde_IsISO] + [String.IsEqual(ListItem.VideoResolution,4K) | String.IsEqual(ListItem.VideoResolution,2160)]</expression>
+    <expression name="Signde_ISOBluRay">$EXP[Signde_IsISO] + String.IsEqual(ListItem.VideoResolution,1080)</expression>
+    <expression name="Signde_ISODVD">$EXP[Signde_IsISO] + [String.IsEqual(ListItem.VideoResolution,480) | String.IsEqual(ListItem.VideoResolution,576)]</expression>
+
     <variable name="Image_Furniture_SourceQuality">
         <value condition="$EXP[Signde_SourceQuality_0]">$VAR[SigndeMediaFlagRoot]/source/ultrahd.png</value>
         <value condition="$EXP[Signde_SourceQuality_1]">$VAR[SigndeMediaFlagRoot]/source/webtv.png</value>
@@ -63,6 +68,10 @@
         <value condition="$EXP[Signde_SourceQuality_5]">$VAR[SigndeMediaFlagRoot]/source/dvd.png</value>
         <value condition="$EXP[Signde_SourceQuality_6]">$VAR[SigndeMediaFlagRoot]/source/sdtv.png</value>
         <value condition="$EXP[Signde_SourceQuality_7]">$VAR[SigndeMediaFlagRoot]/source/hdtv.png</value>
+        <!-- Only infer the disc format when no explicit source matched. -->
+        <value condition="$EXP[Signde_ISOUHD]">$VAR[SigndeMediaFlagRoot]/source/ultrahd.png</value>
+        <value condition="$EXP[Signde_ISOBluRay]">$VAR[SigndeMediaFlagRoot]/source/bluray.png</value>
+        <value condition="$EXP[Signde_ISODVD]">$VAR[SigndeMediaFlagRoot]/source/dvd.png</value>
     </variable>
 
     <include name="Furniture_SigndeCodecs">
@@ -112,7 +121,7 @@
                     <height>$PARAM[mediaflag_height]</height>
                     <width>$PARAM[mediaflag_width]</width>
                     <centertop>50%</centertop>
-                    <visible>$PARAM[show_sourcequality] + [[$EXP[Signde_SourceQuality_0]] | [$EXP[Signde_SourceQuality_1]] | [$EXP[Signde_SourceQuality_2]] | [$EXP[Signde_SourceQuality_3]] | [$EXP[Signde_SourceQuality_4]] | [$EXP[Signde_SourceQuality_5]] | [$EXP[Signde_SourceQuality_6]] | [$EXP[Signde_SourceQuality_7]]]</visible>
+                    <visible>$PARAM[show_sourcequality] + [[$EXP[Signde_SourceQuality_0]] | [$EXP[Signde_SourceQuality_1]] | [$EXP[Signde_SourceQuality_2]] | [$EXP[Signde_SourceQuality_3]] | [$EXP[Signde_SourceQuality_4]] | [$EXP[Signde_SourceQuality_5]] | [$EXP[Signde_SourceQuality_6]] | [$EXP[Signde_SourceQuality_7]] | $EXP[Signde_ISOUHD] | $EXP[Signde_ISOBluRay] | $EXP[Signde_ISODVD]]</visible>
                 </control>
                 <control type="image">
                     <texture background="true" colordiffuse="$PARAM[colordiffuse]">$VAR[SigndeMediaFlagRoot]/resolution/$INFO[$PARAM[infolabel_videoresolution]].png</texture>
