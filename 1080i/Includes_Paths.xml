@@ -10,6 +10,11 @@
         <value>plugin://script.skinvariables/?info=get_skin_user&amp;skinid=skin.arctic.fuse.3.signde&amp;folder=1080i</value>
     </variable>
 
+    <!-- Hidden lists can still load content. Leave the path empty until Watched opens to avoid background requests. -->
+    <variable name="Path_Settings_JellyConWatched">
+        <value condition="String.IsEqual(Window(Home).Property(Settings.Main.Category),Watched) + System.AddonIsEnabled(plugin.video.jellycon)">plugin://plugin.video.jellycon/?mode=GET_CONTENT&amp;sort=none&amp;use_cache=false&amp;name_format=Episode%7Cepisode_name_format&amp;reload=$INFO[Window(Home).Property(plugin.video.jellycon-jellycon_widget_reload)]&amp;url=/Users/%7Buserid%7D/Items%3FRecursive%3DTrue%26IsPlayed%3DTrue%26SortBy%3DDatePlayed%26SortOrder%3DDescending%26Limit%3D10%26CollapseBoxSetItems%3DFalse%26GroupItemsIntoCollections%3DFalse%26Fields%3D%7Bfield_filters%7D%26IncludeItemTypes%3D</value>
+    </variable>
+
     <variable name="Path_SkinVariables_SkinFolder">
         <value condition="!String.IsEmpty(Skin.String(SkinVariables.SkinUser))">skin.arctic.fuse.3.signde$INFO[Skin.String(SkinVariables.SkinUser),-,]</value>
         <value>skin.arctic.fuse.3.signde</value>
@@ -78,6 +83,11 @@
         <value condition="VideoPlayer.Content(movies) + !String.IsEmpty(VideoPlayer.IMDBNumber) + String.StartsWith(VideoPlayer.IMDBNumber,tt)">plugin://plugin.video.themoviedb.helper/?info=next_recommendation&amp;tmdb_type=movie$INFO[VideoPlayer.IMDBNumber,&amp;imdb_id=,]</value>
         <value condition="VideoPlayer.Content(movies)">plugin://plugin.video.themoviedb.helper/?info=next_recommendation&amp;tmdb_type=movie$INFO[Window(Home).Property(TMDbHelper.Player.TMDb_ID),&amp;tmdb_id=,]$INFO[Player.Title,&amp;query=,]$INFO[VideoPlayer.Year,&amp;year=,]</value>
         <value condition="VideoPlayer.Content(episodes)">plugin://plugin.video.themoviedb.helper/?info=next_recommendation&amp;tmdb_type=tv$INFO[Window(Home).Property(TMDbHelper.Player.TVShow.TMDb_ID),&amp;tmdb_id=,]$INFO[VideoPlayer.TVShowTitle,&amp;query=,]$INFO[VideoPlayer.Season,&amp;season=,]$INFO[VideoPlayer.Episode,&amp;episode=,]$INFO[VideoPlayer.Year,&amp;episode_year=,]</value>
+    </variable>
+
+    <!-- View mode and zoom amount for the video list. Empty while the settings dialog is open, so they load again once it closes -->
+    <variable name="Path_OSD_ViewMode">
+        <value condition="!Window.IsVisible(DialogSettings.xml)">plugin://script.skinvariables/?info=get_player_viewmode&amp;reload=$INFO[Window.Property(UID)]</value>
     </variable>
 
     <!-- Position of the current stream in the audio (6206) or subtitle (6207) list. Waits for the list to finish loading so a track change is not read stale.

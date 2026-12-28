@@ -4,6 +4,8 @@
     <!-- The full wizard: the rail picks the step -->
     <include name="DialogSetupWizard_Window_Steps">
         <defaultcontrol always="true">3</defaultcontrol>
+        <!-- Presets are saved on confirmation, so closing with Back must also rebuild the shortcuts. -->
+        <include>Action_BuildShortcuts_Dialog_OnUnLoad</include>
         <onload>SetFocus(3,$INFO[Window(Home).Property(SetupWizard.Index)],absolute)</onload>
         <onunload>SetProperty(SetupWizard.Index,$INFO[Container(3).ListItem.Property(index)],Home)</onunload>
         <controls>
@@ -633,6 +635,16 @@
                 <param name="preset">library</param>
                 <param name="preset_label">$LOCALIZE[31761]</param>
             </include>
+            <!-- Both wizard paths use preset_jellycon. It copies My library first to preserve music, Live TV and add-ons.
+                 The overrides use JellyCon's global views so they work without server-specific library IDs. -->
+            <include content="DialogSetupWizard_Recommended">
+                <param name="label">$LOCALIZE[31343]</param>
+                <param name="label2">$LOCALIZE[31342]</param>
+                <param name="icon">server</param>
+                <param name="preset">jellycon</param>
+                <param name="preset_label">$LOCALIZE[31341]</param>
+                <param name="visible">System.AddonIsEnabled(plugin.video.jellycon)</param>
+            </include>
             <include content="DialogSetupWizard_Recommended">
                 <param name="label">$LOCALIZE[31825]</param>
                 <param name="label2">$LOCALIZE[31826]</param>
@@ -820,6 +832,13 @@
                 <param name="icon">film</param>
                 <param name="label">$LOCALIZE[31761]</param>
                 <param name="label2">$LOCALIZE[31764]</param>
+            </include>
+            <include content="DialogSetupWizard_Widget_Preset">
+                <param name="preset">jellycon</param>
+                <param name="icon">server</param>
+                <param name="label">$LOCALIZE[31341]</param>
+                <param name="label2">$LOCALIZE[31342]</param>
+                <param name="visible">System.AddonIsEnabled(plugin.video.jellycon)</param>
             </include>
             <include content="DialogSetupWizard_Widget_Preset">
                 <param name="preset">discover</param>

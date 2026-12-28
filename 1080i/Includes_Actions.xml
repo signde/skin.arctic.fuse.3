@@ -229,6 +229,7 @@
     <include name="Action_SetupWizard_WidgetPreset">
         <param name="onconfirm">noop</param>
         <definition>
+            <!-- The zero-delay alarm in skinvariables-skinsettings.json lets the settings callback return before this prompt. -->
             <onclick>RunScript(script.skinvariables,run_dialog=yesno,"heading=$PARAM[label]","message=$LOCALIZE[31848]",yeslabel=$LOCALIZE[186],nolabel=$LOCALIZE[222],"executebuiltin=route=run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-setupwizard-preset.json&amp;use_rules=True&amp;preset=$PARAM[preset]||$PARAM[onconfirm]")</onclick>
         </definition>
     </include>
@@ -257,7 +258,8 @@
     <include name="Action_SetupWizard_Finish">
         <include>Action_Shortcuts_Rebuild</include>
         <onclick>Dialog.Close(1130,true)</onclick>
-        <onclick>AlarmClock(setupwizardfinish,ReloadSkin(),00:00,silent)</onclick>
+        <!-- If shortcuts changed, the rebuild on dialog close already reloads the skin. -->
+        <onclick condition="!$EXP[Exp_Shortcuts_EditedSinceOpen]">AlarmClock(setupwizardfinish,ReloadSkin(),00:00,silent)</onclick>
     </include>
 
     <include name="Action_View_Movement_OnDown">
@@ -345,12 +347,23 @@
         <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-playtrailer.json,use_rules)</onclick>
     </include>
 
+    <!-- Plays the trailer in Window(Home).Property(PlayTrailer) with the trailer dialog or fullscreen player -->
+    <include name="Action_OpenTrailer_OnClick">
+        <param name="condition">true</param>
+        <definition>
+            <onclick condition="[$PARAM[condition]] + Skin.HasSetting(Trailer.Fullscreen)">PlayMedia($ESCINFO[Window(Home).Property(PlayTrailer)],noresume)</onclick>
+            <onclick condition="[$PARAM[condition]] + !Skin.HasSetting(Trailer.Fullscreen)">ActivateWindow(1123)</onclick>
+        </definition>
+    </include>
+
     <include name="Action_PlayTrailer_OnClick">
         <onclick condition="String.IsEmpty($PARAM[trailer]) + !String.IsEmpty($PARAM[trailer_fallback])">SetProperty(PlayTrailer,$ESCINFO[$PARAM[trailer_fallback]],Home)</onclick>
         <onclick condition="!String.IsEmpty($PARAM[trailer])">SetProperty(PlayTrailer,$ESCINFO[$PARAM[trailer]],Home)</onclick>
         <onclick condition="!String.IsEmpty($PARAM[trailer]) | !String.IsEmpty($PARAM[trailer_fallback])">SetProperty(PlayTrailerTitle,$PARAM[title],Home)</onclick>
         <onclick condition="!String.IsEmpty($PARAM[trailer]) | !String.IsEmpty($PARAM[trailer_fallback])">SetProperty(PlayTrailerItems,$PARAM[items],Home)</onclick>
-        <onclick condition="!String.IsEmpty($PARAM[trailer]) | !String.IsEmpty($PARAM[trailer_fallback])">ActivateWindow(1123)</onclick>
+        <include content="Action_OpenTrailer_OnClick">
+            <param name="condition">!String.IsEmpty($PARAM[trailer]) | !String.IsEmpty($PARAM[trailer_fallback])</param>
+        </include>
     </include>
 
     <include name="Action_Scheme_Onclick_Bright">
@@ -409,12 +422,5 @@
     <variable name="Action_FullscreenWidget_InfoButton">
         <value condition="Skin.HasSetting(Spotlight.UseMenuButton) + $EXP[Exp_Hubs_Spotlight_HasItems]">Action(contextmenu)</value>
         <value>Action(info)</value>
-    </variable>
-
-    <!-- Wrap the process cards through Live TV only when its card is present. -->
-    <variable name="Action_PlayerProcess_Wrap">
-        <value condition="VideoPlayer.Content(livetv)">18</value>
-        <value condition="Control.HasFocus(15)">17</value>
-        <value>15</value>
     </variable>
 </includes>
